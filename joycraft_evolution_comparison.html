@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOY CRAFT. — 旧ロゴ進化・今風リデザイン比較サイト</title>
+<style>
+  :root {
+    --paper: #fbfaf7;
+    --sand: #eeeae2;
+    --sand-soft: #f0ede7;
+    --card: #ffffff;
+    --ink: #302e2a;
+    --muted: #6c655c;
+    --gold: #a68d6c;
+    --gold-deep: #806d53;
+    --line: #d4cec3;
+    --line-light: #e6e1d7;
+    --dark: #34332f;
+    --dark-ink: #f3f0e9;
+    --serif-en: Georgia, "Times New Roman", serif;
+    --serif-jp: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Top Brand Header (joycraft-pearl.co.jp style) ===== */
+  .site-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 32px;
+  }
+  .site-header-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-lockup {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-main {
+    font-family: var(--serif-en);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    line-height: 1.1;
+  }
+  .brand-main .dot { color: var(--gold); }
+  .brand-sub {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+  }
+  .header-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.15s;
+  }
+  .header-nav a:hover { color: var(--gold-deep); }
+  .header-cta {
+    background: var(--dark);
+    color: #fff !important;
+    padding: 9px 18px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .header-cta:hover { background: #4c4942; }
+
+  /* ===== Hero / Concept Section ===== */
+  .hero {
+    background: linear-gradient(180deg, #f3efe8 0%, var(--paper) 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 44px 32px 48px;
+  }
+  .hero-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .section-kicker {
+    font-family: var(--serif-en);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-kicker::after {
+    content: "";
+    height: 1px;
+    width: 48px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.45;
+    margin: 0 0 14px;
+    letter-spacing: 0.04em;
+  }
+  .hero-lead {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 22px;
+    max-width: 640px;
+  }
+  .palette-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(0,0,0,0.12);
+    display: inline-block;
+  }
+
+  /* Legacy Before Card */
+  .legacy-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+  }
+  .legacy-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line-light);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .legacy-head strong {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+  }
+  .legacy-tag {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    background: var(--sand);
+    color: var(--muted);
+  }
+  .legacy-imgs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 14px 10px;
+    background: #fff;
+    border: 1px solid var(--line-light);
+    margin-bottom: 14px;
+  }
+  .legacy-imgs img.full { height: 58px; width: auto; object-fit: contain; }
+  .legacy-imgs img.mark { height: 54px; width: auto; object-fit: contain; padding-left: 18px; border-left: 1px solid var(--line-light); }
+  .legacy-points {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .legacy-points strong { color: var(--ink); }
+
+  /* ===== Live Context Simulator ===== */
+  .sim-section {
+    background: var(--sand-soft);
+    border-bottom: 1px solid var(--line);
+    padding: 40px 32px;
+  }
+  .sim-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+  }
+  .sim-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .sim-header h2 {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+  .sim-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sim-pill {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .sim-pill:hover { border-color: var(--gold-deep); }
+  .sim-pill.active {
+    background: var(--dark);
+    color: #fff;
+    border-color: var(--dark);
+  }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 960px) {
+    .sim-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Mock Website Browser Frame */
+  .mock-browser {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .mock-bar {
+    background: #e9e4db;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .mock-dots { display: flex; gap: 6px; }
+  .mock-dots span { width: 8px; height: 8px; border-radius: 50%; background: #c5bdb0; display: inline-block; }
+  .mock-url {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 2px 14px;
+    font-family: var(--serif-en);
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .mock-site-header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line-light);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mock-logo-slot {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .mock-logo-slot img {
+    height: 76px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin-left: -18px;
+  }
+  .mock-nav {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .mock-nav-btn {
+    background: var(--dark);
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 10.5px;
+  }
+  .mock-site-hero {
+    padding: 32px 28px;
+    background: linear-gradient(120deg, #f3ede4 0%, #fbfaf7 65%, #ece5d9 100%);
+    border-bottom: 1px solid var(--line-light);
+  }
+  .mock-hero-kicker {
+    font-family: var(--serif-en);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+  }
+  .mock-hero-title {
+    font-family: var(--serif-jp);
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .mock-hero-sub {
+    font-family: var(--serif-en);
+    font-style: italic;
+    font-size: 12px;
+    color: #9b8e7f;
+    margin: 0;
+  }
+  .mock-site-footer {
+    background: var(--dark);
+    color: var(--dark-ink);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .mock-footer-logo {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .mock-footer-logo img {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+    margin-left: -16px;
+    filter: invert(1) hue-rotate(180deg) brightness(1.06) contrast(1.04);
+    mix-blend-mode: screen;
+  }
+  .mock-footer-info {
+    font-size: 10.5px;
+    color: #c6beb4;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* Right Side: Applications (Business Card, Box, Micro Size) */
+  .sim-apps {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+  }
+  .app-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .app-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gold-deep);
+    font-family: var(--serif-en);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .biz-card-mock {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    box-shadow: 0 8px 20px rgba(48,46,42,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 116px;
+  }
+  .biz-card-logo img {
+    height: 56px;
+    width: auto;
+    mix-blend-mode: multiply;
+    margin-left: -12px;
+  }
+  .biz-card-info {
+    text-align: right;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .biz-card-info strong {
+    display: block;
+    font-size: 12px;
+    color: var(--ink);
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .scale-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 14px;
+    padding: 10px 0;
+  }
+  .scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .scale-box {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .scale-box.dark {
+    background: var(--dark);
+    border-color: var(--dark);
+  }
+  .scale-box.lg { width: 128px; height: 64px; }
+  .scale-box.md { width: 86px; height: 46px; }
+  .scale-box.sm { width: 48px; height: 48px; }
+  .scale-box img {
+    width: 140%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+  .scale-box.dark img {
+    filter: invert(1) hue-rotate(180deg) brightness(1.06);
+    mix-blend-mode: screen;
+  }
+  .scale-box.sm img {
+    width: 240%;
+    transform: translateX(22%);
+  }
+  .scale-cap {
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  /* ===== Sticky Toolbar ===== */
+  .toolbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 250, 247, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 12px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 13px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .chip:hover { border-color: var(--gold-deep); }
+  .chip.active {
+    background: var(--dark);
+    color: #fff;
+    border-color: var(--dark);
+  }
+  .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .stat-pill {
+    font-size: 12px;
+    background: var(--sand);
+    padding: 5px 10px;
+    color: var(--ink);
+  }
+  .stat-pill span { color: var(--gold-deep); font-weight: 700; }
+  .action-btn {
+    border: 1px solid var(--dark);
+    background: var(--dark);
+    color: #fff;
+    padding: 6px 13px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    font-family: var(--sans);
+  }
+  .action-btn.secondary {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .action-btn:hover { opacity: 0.85; }
+
+  /* ===== Main Logo Grid ===== */
+  main {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 32px 32px 110px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr !important; }
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 12px 28px rgba(48,46,42,0.06);
+  }
+  .card.rated-3 {
+    border-color: var(--gold-deep);
+    box-shadow: 0 0 0 2px rgba(166,141,108,0.28);
+  }
+  .card.rated-1 { opacity: 0.72; }
+  .card.pinned {
+    outline: 2px solid var(--dark);
+    outline-offset: -2px;
+  }
+
+  .card-visual {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line-light);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .card-visual:hover img { transform: scale(1.03); }
+  .card-visual.dark-preview {
+    background: var(--dark);
+  }
+  .card-visual.dark-preview img {
+    filter: invert(1) hue-rotate(180deg) brightness(1.06) contrast(1.04);
+    mix-blend-mode: screen;
+  }
+
+  .badge-id {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--dark);
+    color: #f3f0e9;
+    font-family: var(--serif-en);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+  }
+  .badge-id.ref {
+    background: #7a6f62;
+  }
+  .badge-tools {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+  }
+  .mini-tool {
+    background: rgba(251,250,247,0.92);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 11px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .mini-tool:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .mini-tool.active { background: var(--gold-deep); color: #fff; border-color: var(--gold-deep); }
+
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .card-title {
+    font-family: var(--serif-jp);
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+  }
+  .card-en {
+    font-family: var(--serif-en);
+    font-size: 11.5px;
+    color: var(--gold-deep);
+    letter-spacing: 0.04em;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.7;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    background: var(--sand-soft);
+    color: var(--ink);
+    padding: 2px 8px;
+    border: 1px solid var(--line-light);
+  }
+
+  /* Evaluation Bar */
+  .eval-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-light);
+  }
+  .rate-group {
+    display: flex;
+    gap: 5px;
+  }
+  .rate-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    padding: 5px 10px;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .rate-btn:hover { border-color: var(--gold-deep); color: var(--ink); }
+  .rate-btn.active-3 { background: var(--dark); color: #f7efe2; border-color: var(--dark); font-weight: 600; }
+  .rate-btn.active-2 { background: var(--gold); color: #fff; border-color: var(--gold); font-weight: 600; }
+  .rate-btn.active-1 { background: #e5e0d7; color: var(--ink); border-color: #cfc8bc; }
+
+  .card-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .pin-btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 5px 10px;
+    font-size: 11.5px;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .pin-btn.active {
+    background: var(--dark);
+    color: #fff;
+    border-color: var(--dark);
+  }
+  .memo-input {
+    width: 100%;
+    border: 1px solid var(--line-light);
+    background: var(--paper);
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--ink);
+    font-family: var(--sans);
+    outline: none;
+  }
+  .memo-input:focus { border-color: var(--gold-deep); background: #fff; }
+
+  /* ===== Bottom Compare Tray ===== */
+  .compare-tray {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    color: var(--dark-ink);
+    border-top: 2px solid var(--gold);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 60;
+    transform: translateY(100%);
+    transition: transform 0.22s ease;
+  }
+  .compare-tray.visible { transform: translateY(0); }
+  .tray-items {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tray-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(166,141,108,0.5);
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .tray-chip button {
+    background: none;
+    border: none;
+    color: #d7cfc4;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 2px;
+  }
+  .tray-actions { display: flex; gap: 10px; }
+  .tray-go {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+  .tray-clear {
+    background: transparent;
+    color: #d7cfc4;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 14px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* ===== Modal (Lightbox & Side-by-Side Compare) ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(32, 30, 27, 0.82);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    max-width: 1280px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 26px 28px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .modal-head h3 {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    margin: 0;
+    font-size: 19px;
+  }
+  .modal-close {
+    background: var(--dark);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .sbs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .sbs-col {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 14px;
+  }
+  .sbs-col.legacy {
+    background: var(--sand-soft);
+  }
+  .sbs-img-wrap {
+    aspect-ratio: 16/9;
+    background: var(--paper);
+    border: 1px solid var(--line-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .sbs-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+  .sbs-dark-strip {
+    background: var(--dark);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    height: 76px;
+    overflow: hidden;
+  }
+  .sbs-dark-strip img {
+    height: 110px;
+    width: auto;
+    filter: invert(1) hue-rotate(180deg) brightness(1.06);
+    mix-blend-mode: screen;
+  }
+  .sbs-dark-strip.no-invert img {
+    height: 46px;
+    filter: none;
+    mix-blend-mode: normal;
+    background: #fff;
+    padding: 4px 10px;
+  }
+  .sbs-title {
+    font-family: var(--serif-jp);
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+  .sbs-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: var(--dark);
+    color: #fff;
+    border-left: 3px solid var(--gold);
+    padding: 10px 18px;
+    font-size: 12.5px;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+  <!-- Header matching joycraft-pearl.co.jp -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-lockup">
+        <span class="brand-main">JOY CRAFT<span class="dot">.</span></span>
+        <span class="brand-sub">LOGO EVOLUTION &amp; COMPARISON STUDIO / KOFU</span>
+      </div>
+      <nav class="header-nav">
+        <a href="#simulator">実サイト装着シミュレーション</a>
+        <a href="#catalog">進化ロゴ比較一覧</a>
+        <a href="https://joycraft-pearl.co.jp/" target="_blank" rel="noopener" class="header-cta">公式サイトを見る ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero & Legacy Before Reference -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="section-kicker">01 / BRAND LOGO EVOLUTION</div>
+        <h1>旧ロゴのDNAを継承し、<br>公式サイトの静謐な世界観へ進化。</h1>
+        <p class="hero-lead">
+          公式サイト（<code>joycraft-pearl.co.jp</code>）の「生成り × 柔らかな墨色 × シャンパンゴールド」「明朝体＋セリフ体」「余白と1px罫線の美学」に合わせて、旧ロゴの象徴である <strong>「J + C + 真珠」</strong> の構造を現代的（2026年・クワイエットラグジュアリー調）に再設計した <strong>新・進化ロゴ8案</strong> と、参考用リデザイン案を比較・検証できるボードです。
+        </p>
+        <div class="palette-strip">
+          <span class="swatch"><span class="swatch-dot" style="background:#fbfaf7"></span>生成り #fbfaf7</span>
+          <span class="swatch"><span class="swatch-dot" style="background:#302e2a"></span>墨チャコール #302e2a</span>
+          <span class="swatch"><span class="swatch-dot" style="background:#a68d6c"></span>シャンパンゴールド #a68d6c</span>
+          <span class="swatch"><span class="swatch-dot" style="background:#806d53"></span>ブロンズ #806d53</span>
+          <span class="swatch"><span class="swatch-dot" style="background:#34332f"></span>フッターダーク #34332f</span>
+        </div>
+      </div>
+
+      <div class="legacy-box">
+        <div class="legacy-head">
+          <strong>BEFORE：旧ロゴ（オリジナルデータ）</strong>
+          <span class="legacy-tag">DNA 継承元</span>
+        </div>
+        <div class="legacy-imgs">
+          <img class="full" src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ全体">
+          <img class="mark" src="旧ロゴ/J.JPG" alt="旧シンボルマーク">
+        </div>
+        <ul class="legacy-points">
+          <li><strong>継承するDNA：</strong>「C」の曲線が中央の「真珠」を包み、右側にシャープな「J」を配する独自シルエット。</li>
+          <li><strong>今風への進化点：</strong>太い青紫・CG調パール・極太斜体フォントを刷新し、繊細な比率・洗練セリフ体・サイト準拠カラーへ統合。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Website Context Simulator -->
+  <section class="sim-section" id="simulator">
+    <div class="sim-inner">
+      <div class="sim-header">
+        <div>
+          <div class="section-kicker">02 / LIVE CONTEXT PREVIEW</div>
+          <h2>実サイト・名刺・縮小サイズ 装着シミュレーター</h2>
+        </div>
+        <div class="sim-selector" id="simSelector"></div>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Mock Website Header / Hero / Footer -->
+        <div class="mock-browser">
+          <div class="mock-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <div class="mock-url">https://joycraft-pearl.co.jp/</div>
+            <div id="simActiveCode" style="font-family:var(--serif-en);color:var(--gold-deep);font-weight:700;">EVO-01</div>
+          </div>
+          <div class="mock-site-header">
+            <div class="mock-logo-slot">
+              <img id="simHeaderImg" src="new_evolution_logos/evo_01_minimal_geometry.jpg" alt="ヘッダープレビュー">
+            </div>
+            <div class="mock-nav">
+              <span>私たちについて</span>
+              <span>事業内容</span>
+              <span>甲府の技</span>
+              <span class="mock-nav-btn">お問い合わせ</span>
+            </div>
+          </div>
+          <div class="mock-site-hero">
+            <div class="mock-hero-kicker">PEARL &amp; JEWELRY FROM KOFU</div>
+            <h3 class="mock-hero-title">時を越えて愛される美しさを、ともに。</h3>
+            <p class="mock-hero-sub">Thoughtfully crafted, beautifully shared.</p>
+          </div>
+          <div class="mock-site-footer">
+            <div class="mock-footer-logo">
+              <img id="simFooterImg" src="new_evolution_logos/evo_01_minimal_geometry.jpg" alt="フッタープレビュー">
+            </div>
+            <div class="mock-footer-info">
+              有限会社ジョイ・クラフト<br>
+              山梨県甲府市 / PEARL &amp; JEWELRY OEM・PB<br>
+              &copy; JOY CRAFT INC.
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Card & Micro Scale Check -->
+        <div class="sim-apps">
+          <div class="app-card">
+            <div class="app-label">
+              <span>BUSINESS CARD / STATIONERY</span>
+              <span>名刺・封筒イメージ</span>
+            </div>
+            <div class="biz-card-mock">
+              <div class="biz-card-logo">
+                <img id="simCardImg" src="new_evolution_logos/evo_01_minimal_geometry.jpg" alt="名刺プレビュー">
+              </div>
+              <div class="biz-card-info">
+                <strong>有限会社ジョイ・クラフト</strong>
+                山梨県甲府市<br>
+                joycraft-pearl.co.jp
+              </div>
+            </div>
+          </div>
+
+          <div class="app-card">
+            <div class="app-label">
+              <span>SCALABILITY &amp; DARK CHECK</span>
+              <span>縮小視認性・ダーク地・アイコン</span>
+            </div>
+            <div class="scale-row">
+              <div class="scale-item">
+                <div class="scale-box lg"><img id="simScaleLg" src="new_evolution_logos/evo_01_minimal_geometry.jpg" alt=""></div>
+                <span class="scale-cap">中サイズ（パンフ）</span>
+              </div>
+              <div class="scale-item">
+                <div class="scale-box md dark"><img id="simScaleDark" src="new_evolution_logos/evo_01_minimal_geometry.jpg" alt=""></div>
+                <span class="scale-cap">ダーク地（BOX箔押）</span>
+              </div>
+              <div class="scale-item">
+                <div class="scale-box sm"><img id="simScaleSm" src="new_evolution_logos/evo_01_minimal_geometry.jpg" alt=""></div>
+                <span class="scale-cap">極小（ファビコン）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Filter & Evaluation Toolbar -->
+  <div class="toolbar-wrap" id="catalog">
+    <div class="toolbar">
+      <div class="chip-group" id="seriesFilter">
+        <span class="chip-label">表示：</span>
+        <button class="chip active" data-series="all">すべて (14)</button>
+        <button class="chip" data-series="evo">★ 新・旧ロゴ進化案 (8)</button>
+        <button class="chip" data-series="ref">参考：既存リデザイン案 (6)</button>
+      </div>
+
+      <div class="chip-group" id="rateFilter">
+        <span class="chip-label">評価：</span>
+        <button class="chip active" data-rate="all">すべて</button>
+        <button class="chip" data-rate="3">◎ 最有力</button>
+        <button class="chip" data-rate="2">○ 候補以上</button>
+        <button class="chip" data-rate="0">未評価</button>
+      </div>
+
+      <div class="toolbar-right">
+        <span class="stat-pill">◎ <span id="stat3">0</span> / ○ <span id="stat2">0</span> / 評価済 <span id="statDone">0</span></span>
+        <button class="action-btn secondary" id="btnCols">3列表示</button>
+        <button class="action-btn" id="btnExport">評価結果をコピー</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo Cards Grid -->
+  <main>
+    <div class="grid" id="logoGrid" style="--cols: 2;"></div>
+  </main>
+
+  <!-- Bottom Side-by-Side Compare Tray -->
+  <div class="compare-tray" id="compareTray">
+    <div class="tray-items" id="trayItems"></div>
+    <div class="tray-actions">
+      <button class="tray-clear" id="btnClearTray">選択解除</button>
+      <button class="tray-go" id="btnOpenCompare">旧ロゴと並べて比較する</button>
+    </div>
+  </div>
+
+  <!-- Modal (Lightbox & Side-by-Side) -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">比較ビュー</h3>
+        <button class="modal-close" id="modalClose">閉じる ✕</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const LOGOS = [
+  // ===== 新・旧ロゴ進化案 8案 =====
+  {
+    id: "EVO-01",
+    series: "evo",
+    title: "洗練ミニマル・ジオメトリ",
+    en: "Refined Minimal Geometry",
+    src: "new_evolution_logos/evo_01_minimal_geometry.jpg",
+    desc: "旧ロゴの「C＋パール＋斜めJ」の構成を最も忠実に継承しつつ、真円ベースの幾何学比率と繊細なマットゴールドへ研ぎ澄ませた王道の正統進化案。公式サイトのヘッダーにそのまま溶け込みます。",
+    tags: ["王道・正統進化", "BtoB信頼感", "サイト調和度 ◎"]
+  },
+  {
+    id: "EVO-02",
+    series: "evo",
+    title: "繊細モノライン・クラフト",
+    en: "Fine Monoline Craft",
+    src: "new_evolution_logos/evo_02_fine_monoline.jpg",
+    desc: "ジュエリーの華奢な地金や公式サイトの1px罫線と共鳴する、均一な極細ラインでJとCを再構築。中央にパールが軽やかに浮かぶ、2026年らしい空気感と余白美のある今風ミニマル案。",
+    tags: ["極細ライン", "今風ミニマル", "ジュエリー感"]
+  },
+  {
+    id: "EVO-03",
+    series: "evo",
+    title: "ネガティブスペース・パール",
+    en: "Negative Space Pearl",
+    src: "new_evolution_logos/evo_03_negative_space.jpg",
+    desc: "CG的なグラデーションを完全に排し、JとCが作る「余白の真円」と繊細な三日月ハイライトだけで真珠を表現した完全フラットベクター進化案。金属刻印・箔押し・ファビコンで最強の視認性を発揮。",
+    tags: ["完全フラット", "刻印・箔押し最強", "アイコン性 ◎"]
+  },
+  {
+    id: "EVO-04",
+    series: "evo",
+    title: "シルクリボン・フロー",
+    en: "Silk Ribbon Flow",
+    src: "new_evolution_logos/evo_04_silk_ribbon.jpg",
+    desc: "公式サイトのヒーロー映像「白シルクと真珠」から着想を得て、旧ロゴの硬さを解き放ち、優美なカリグラフィ曲線でパールを包み込むラグジュアリーメゾン調の進化案。",
+    tags: ["優雅・メゾン調", "シルク曲線", "ギフト・D2C向き"]
+  },
+  {
+    id: "EVO-05",
+    series: "evo",
+    title: "建築的セリフ・モノグラム",
+    en: "Architectural Serif Monogram",
+    src: "new_evolution_logos/evo_05_architectural_serif.jpg",
+    desc: "旧ロゴのJとCを格調高いハイコントラスト・セリフ体で組み替え、Cの懐にパールを添えたエディトリアル調モノグラム。現在の公式サイトのGeorgia系タイポグラフィと完璧に呼応します。",
+    tags: ["ハイブランド感", "エディトリアル", "老舗の品格"]
+  },
+  {
+    id: "EVO-06",
+    series: "evo",
+    title: "甲府ファセット・エッジ",
+    en: "Kofu Facet & Edge",
+    src: "new_evolution_logos/evo_06_kofu_facet.jpg",
+    desc: "宝石研磨の街・山梨甲府のクラフトマンシップを象徴する、ファセットカット（切子面）の幾何学構造でJとCを再解釈。知性・技術力・唯一無二の個性を打ち出す進化案。",
+    tags: ["甲府クラフト", "宝石カット造形", "差別化・個性"]
+  },
+  {
+    id: "EVO-07",
+    series: "evo",
+    title: "ソフトパール・ヘイロー",
+    en: "Soft Pearl Halo",
+    src: "new_evolution_logos/evo_07_pearl_halo.jpg",
+    desc: "真珠層（テリ）の重なりを繊細な二重の円弧で描き、右側のスリムなJラインと調和させたモダン案。旧ロゴの丸みと安心感を残しつつ、圧倒的に洗練された軽やかさを実現。",
+    tags: ["真珠層の光輪", "軽やか・上品", "バランス型"]
+  },
+  {
+    id: "EVO-08",
+    series: "evo",
+    title: "コンテンポラリー・メゾン印章",
+    en: "Contemporary Maison Seal",
+    src: "new_evolution_logos/evo_08_modern_emblem.jpg",
+    desc: "進化させたJC＋パールモノグラムを、極細シャンパンゴールドの円形フレームに収めた現代的メゾン印章。ジュエリーボックス天面、品質保証書、SNSアイコンにそのまま映える完成度。",
+    tags: ["エンブレム印章", "パッケージ映え", "SNSアイコン ◎"]
+  },
+
+  // ===== 参考：既存フォルダ内の新コンセプト6案 =====
+  {
+    id: "REF-01",
+    series: "ref",
+    title: "シェル・クレセント（既存参考）",
+    en: "Shell Crescent",
+    src: "01_shell_crescent.jpg",
+    desc: "フォルダ内の既存リデザイン案。貝殻と三日月を重ねたオーシャンティール×ゴールドの造形。",
+    tags: ["既存参考", "ティール×ゴールド"]
+  },
+  {
+    id: "REF-02",
+    series: "ref",
+    title: "リング・モノグラム（既存参考）",
+    en: "Pearl Ring Monogram",
+    src: "02_ring_monogram.jpg",
+    desc: "フォルダ内の既存リデザイン案。指輪のシルエットの中にJCモノグラムを収めた縦組み構成。",
+    tags: ["既存参考", "リング造形"]
+  },
+  {
+    id: "REF-03",
+    series: "ref",
+    title: "水引クラフト・ノット（既存参考）",
+    en: "Mizuhiki Craft Knot",
+    src: "03_japanese_craft_knot.jpg",
+    desc: "フォルダ内の既存リデザイン案。日本の伝統的な水引結びとパールを掛け合わせた和モダン案。",
+    tags: ["既存参考", "和モダン・水引"]
+  },
+  {
+    id: "REF-04",
+    series: "ref",
+    title: "ファセット・ジェム（既存参考）",
+    en: "Faceted Gem & Pearl",
+    src: "04_faceted_gem_pearl.jpg",
+    desc: "フォルダ内の既存リデザイン案。宝石の多面カットとCを組み合わせたエメラルド×ゴールド案。",
+    tags: ["既存参考", "エメラルド"]
+  },
+  {
+    id: "REF-05",
+    series: "ref",
+    title: "タイポグラフィック・パール（既存参考）",
+    en: "Typographic Pearl Maison",
+    src: "05_typographic_pearl_maison.jpg",
+    desc: "フォルダ内の既存リデザイン案。文字の「O」をパールに見立てたボルドー×ゴールドのタイポ案。",
+    tags: ["既存参考", "ボルドー"]
+  },
+  {
+    id: "REF-06",
+    series: "ref",
+    title: "ミニマル・パールオービット（既存参考）",
+    en: "Minimal Pearl Orbit",
+    src: "06_minimal_pearl_orbit.jpg",
+    desc: "フォルダ内の既存リデザイン案。パールの軌道を描くミニマルなグラファイト×シャンパン案。",
+    tags: ["既存参考", "ミニマル"]
+  }
+];
+
+const STORAGE_KEY = "joycraft_evo_comparison_v1";
+let state = {
+  ratings: {},
+  memos: {},
+  series: "all",
+  rateFilter: "all",
+  cols: 2,
+  simId: "EVO-01",
+  pinned: [],
+  darkCards: {}
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (saved.ratings) state.ratings = saved.ratings;
+    if (saved.memos) state.memos = saved.memos;
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ratings: state.ratings,
+      memos: state.memos
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ===== Simulator ===== */
+function renderSimSelector() {
+  const wrap = document.getElementById("simSelector");
+  wrap.innerHTML = LOGOS.filter(l => l.series === "evo").map(l => `
+    <button class="sim-pill ${l.id === state.simId ? "active" : ""}" data-sim="${l.id}">
+      ${l.id}
+    </button>
+  `).join("");
+  wrap.querySelectorAll(".sim-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.simId = btn.dataset.sim;
+      updateSimulator();
+    });
+  });
+}
+
+function updateSimulator() {
+  const logo = LOGOS.find(l => l.id === state.simId) || LOGOS[0];
+  document.getElementById("simActiveCode").textContent = `${logo.id} — ${logo.title}`;
+  ["simHeaderImg", "simFooterImg", "simCardImg", "simScaleLg", "simScaleDark", "simScaleSm"].forEach(id => {
+    document.getElementById(id).src = logo.src;
+  });
+  renderSimSelector();
+}
+
+/* ===== Grid Rendering ===== */
+function updateStats() {
+  let c3 = 0, c2 = 0, done = 0;
+  LOGOS.forEach(l => {
+    const r = state.ratings[l.id] || 0;
+    if (r === 3) c3++;
+    if (r === 2) c2++;
+    if (r > 0) done++;
+  });
+  document.getElementById("stat3").textContent = c3;
+  document.getElementById("stat2").textContent = c2;
+  document.getElementById("statDone").textContent = `${done}/${LOGOS.length}`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById("logoGrid");
+  grid.style.setProperty("--cols", state.cols);
+
+  const filtered = LOGOS.filter(l => {
+    if (state.series !== "all" && l.series !== state.series) return false;
+    const r = state.ratings[l.id] || 0;
+    if (state.rateFilter === "3" && r !== 3) return false;
+    if (state.rateFilter === "2" && r < 2) return false;
+    if (state.rateFilter === "0" && r !== 0) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);border:1px dashed var(--line);">条件に一致するロゴ案がありません。フィルタを切り替えてください。</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(l => {
+    const r = state.ratings[l.id] || 0;
+    const memo = (state.memos[l.id] || "").replace(/"/g, "&quot;");
+    const isPinned = state.pinned.includes(l.id);
+    const isDark = !!state.darkCards[l.id];
+
+    return `
+      <article class="card ${r ? "rated-" + r : ""} ${isPinned ? "pinned" : ""}">
+        <div class="card-visual ${isDark ? "dark-preview" : ""}" data-zoom="${l.id}">
+          <img src="${l.src}" alt="${l.title}" loading="lazy">
+          <span class="badge-id ${l.series === "ref" ? "ref" : ""}">${l.id}</span>
+          <div class="badge-tools" onclick="event.stopPropagation()">
+            <button class="mini-tool ${isDark ? "active" : ""}" data-dark="${l.id}" title="ダーク背景で見る">Dark</button>
+            <button class="mini-tool" data-try="${l.id}" title="上部の実サイトシミュレーターに装着">サイト装着</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3 class="card-title">${l.title}</h3>
+            <span class="card-en">${l.en}</span>
+          </div>
+          <p class="card-desc">${l.desc}</p>
+          <div class="card-tags">
+            ${l.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <input class="memo-input" type="text" placeholder="感想・修正メモを入力..." value="${memo}" data-memo="${l.id}">
+          <div class="eval-row">
+            <div class="rate-group">
+              <button class="rate-btn ${r === 3 ? "active-3" : ""}" data-setrate="${l.id}:3">◎ 最有力</button>
+              <button class="rate-btn ${r === 2 ? "active-2" : ""}" data-setrate="${l.id}:2">○ 候補</button>
+              <button class="rate-btn ${r === 1 ? "active-1" : ""}" data-setrate="${l.id}:1">△ 保留</button>
+            </div>
+            <div class="card-actions">
+              <button class="pin-btn ${isPinned ? "active" : ""}" data-pin="${l.id}">
+                ${isPinned ? "比較中 ✓" : "＋ 比較"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  // Bind events
+  grid.querySelectorAll("[data-setrate]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [id, valStr] = btn.dataset.setrate.split(":");
+      const val = Number(valStr);
+      state.ratings[id] = state.ratings[id] === val ? 0 : val;
+      saveState();
+      updateStats();
+      renderGrid();
+    });
+  });
+
+  grid.querySelectorAll("[data-memo]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      state.memos[inp.dataset.memo] = inp.value;
+      saveState();
+    });
+  });
+
+  grid.querySelectorAll("[data-pin]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.pin;
+      const idx = state.pinned.indexOf(id);
+      if (idx >= 0) {
+        state.pinned.splice(idx, 1);
+      } else {
+        if (state.pinned.length >= 3) {
+          showToast("横並び比較は最大3案まで選択できます");
+          return;
+        }
+        state.pinned.push(id);
+      }
+      renderGrid();
+      renderTray();
+    });
+  });
+
+  grid.querySelectorAll("[data-dark]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.dark;
+      state.darkCards[id] = !state.darkCards[id];
+      renderGrid();
+    });
+  });
+
+  grid.querySelectorAll("[data-try]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.simId = btn.dataset.try;
+      updateSimulator();
+      document.getElementById("simulator").scrollIntoView({ behavior: "smooth" });
+      showToast(`${state.simId} を実サイトシミュレーターに装着しました`);
+    });
+  });
+
+  grid.querySelectorAll("[data-zoom]").forEach(el => {
+    el.addEventListener("click", () => openSingleCompare(el.dataset.zoom));
+  });
+}
+
+/* ===== Compare Tray & Modal ===== */
+function renderTray() {
+  const tray = document.getElementById("compareTray");
+  const items = document.getElementById("trayItems");
+  if (state.pinned.length === 0) {
+    tray.classList.remove("visible");
+    return;
+  }
+  tray.classList.add("visible");
+  items.innerHTML = `<span style="font-size:12px;color:#cfc8be;">比較選択中（最大3案）：</span>` +
+    state.pinned.map(id => {
+      const l = LOGOS.find(x => x.id === id);
+      return `<span class="tray-chip">${l.id} ${l.title} <button data-unpin="${id}">×</button></span>`;
+    }).join("");
+  items.querySelectorAll("[data-unpin]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.pinned = state.pinned.filter(x => x !== btn.dataset.unpin);
+      renderGrid();
+      renderTray();
+    });
+  });
+}
+
+function openModal(title, html) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+function openSingleCompare(id) {
+  const l = LOGOS.find(x => x.id === id);
+  openModal(`Before / After 拡大比較：${l.id} ${l.title}`, `
+    <div class="sbs-grid">
+      <div class="sbs-col legacy">
+        <div class="sbs-img-wrap"><img src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ"></div>
+        <div class="sbs-dark-strip no-invert"><img src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ"></div>
+        <h4 class="sbs-title">BEFORE：旧ロゴ（オリジナル）</h4>
+        <p class="sbs-desc">青紫のJ+Cシンボル＋ピンク系楕円パール＋極太斜体ロゴタイプ。</p>
+      </div>
+      <div class="sbs-col">
+        <div class="sbs-img-wrap"><img src="${l.src}" alt="${l.title}"></div>
+        <div class="sbs-dark-strip"><img src="${l.src}" alt="${l.title} ダーク地"></div>
+        <h4 class="sbs-title">AFTER：${l.id} ${l.title}（${l.en}）</h4>
+        <p class="sbs-desc">${l.desc}</p>
+      </div>
+    </div>
+  `);
+}
+
+function openMultiCompare() {
+  const targets = state.pinned.map(id => LOGOS.find(x => x.id === id)).filter(Boolean);
+  const cols = `
+    <div class="sbs-col legacy">
+      <div class="sbs-img-wrap"><img src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ"></div>
+      <div class="sbs-dark-strip no-invert"><img src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ"></div>
+      <h4 class="sbs-title">BEFORE：旧ロゴ</h4>
+      <p class="sbs-desc">継承元のオリジナルデザイン。</p>
+    </div>
+    ${targets.map(l => `
+      <div class="sbs-col">
+        <div class="sbs-img-wrap"><img src="${l.src}" alt="${l.title}"></div>
+        <div class="sbs-dark-strip"><img src="${l.src}" alt="${l.title} ダーク"></div>
+        <h4 class="sbs-title">${l.id} ${l.title}</h4>
+        <p class="sbs-desc">${l.desc}</p>
+      </div>
+    `).join("")}
+  `;
+  openModal(`旧ロゴ × 選択案 横並び比較（${targets.length}案）`, `<div class="sbs-grid">${cols}</div>`);
+}
+
+/* ===== Toolbar Events ===== */
+document.getElementById("seriesFilter").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#seriesFilter .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  state.series = btn.dataset.series;
+  renderGrid();
+});
+
+document.getElementById("rateFilter").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#rateFilter .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  state.rateFilter = btn.dataset.rate;
+  renderGrid();
+});
+
+document.getElementById("btnCols").addEventListener("click", e => {
+  state.cols = state.cols === 2 ? 3 : 2;
+  e.target.textContent = state.cols === 2 ? "3列表示" : "2列表示";
+  renderGrid();
+});
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  const lines = ["【JOY CRAFT. ロゴ進化案 評価サマリー】"];
+  const labelMap = { 3: "◎ 最有力", 2: "○ 候補", 1: "△ 保留", 0: "未評価" };
+  LOGOS.forEach(l => {
+    const r = state.ratings[l.id] || 0;
+    const m = state.memos[l.id] || "";
+    if (r > 0 || m) {
+      lines.push(`${labelMap[r]} | ${l.id} ${l.title} (${l.en})${m ? " — メモ: " + m : ""}`);
+    }
+  });
+  if (lines.length === 1) lines.push("（まだ評価が入力されていません）");
+  navigator.clipboard.writeText(lines.join("\n")).then(() => {
+    showToast("評価サマリーをクリップボードにコピーしました");
+  }).catch(() => {
+    alert(lines.join("\n"));
+  });
+});
+
+document.getElementById("btnClearTray").addEventListener("click", () => {
+  state.pinned = [];
+  renderGrid();
+  renderTray();
+});
+document.getElementById("btnOpenCompare").addEventListener("click", openMultiCompare);
+document.getElementById("modalClose").addEventListener("click", () => {
+  document.getElementById("modalBackdrop").classList.remove("open");
+});
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
+});
+
+/* Init */
+loadState();
+updateSimulator();
+updateStats();
+renderGrid();
+renderTray();
+</script>
+</body>
+</html>
