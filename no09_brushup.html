@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOY CRAFT. No.09 ブラッシュアップ4案 縦比較</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #F0F2F5;
+    color: #222222;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+
+  .top-header {
+    background: #1F2937;
+    color: #FFFFFF;
+    padding: 18px 16px;
+    border-bottom: 4px solid #C8AE82;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .header-inner h1 {
+    margin: 0;
+    font-size: clamp(19px, 2.5vw, 24px);
+    font-weight: 700;
+  }
+  .header-inner p {
+    margin: 0;
+    font-size: 13px;
+    color: #D1D5DB;
+  }
+  .nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-btn {
+    display: inline-block;
+    background: #2563EB;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 2px solid #93C5FD;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .nav-btn.sub {
+    background: #374151;
+    border-color: #9CA3AF;
+  }
+  .nav-btn:hover { opacity: 0.9; }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 22px 14px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 18px 18px 22px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  .card.base {
+    border: 3px solid #1F2937;
+  }
+
+  .card-head {
+    border-bottom: 2px solid #E5E7EB;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    background: #5C1F2E;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .badge.dark {
+    background: #1F2937;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .card-head p {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: #4B5563;
+  }
+
+  .fb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 680px) {
+    .fb-grid { grid-template-columns: 1fr; }
+  }
+
+  .side-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FBFAF7;
+  }
+  .side-box.dark {
+    background: #2B2926;
+    border-color: #2B2926;
+  }
+  .side-label {
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #E5E7EB;
+    color: #1F2937;
+  }
+  .side-box.dark .side-label {
+    background: #111827;
+    color: #F3F4F6;
+  }
+  .img-wrap {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .side-box.dark .img-wrap img.to-dark {
+    filter: invert(1) hue-rotate(180deg) brightness(1.06) contrast(1.04);
+    mix-blend-mode: screen;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <div>
+      <h1>JOY CRAFT. No.09 ブラッシュアップ 4案 縦比較</h1>
+      <p>選ばれた No.09 を基に、4つの方向性でさらに洗練させたデザインを縦に並べて比較できます</p>
+    </div>
+    <div class="nav-row">
+      <a href="index.html" class="nav-btn">名刺デザイン5案（表・裏）を見る ↗</a>
+      <a href="joycraft_logo_comparison.html" class="nav-btn sub">全49案比較ボードへ戻る</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- BASE: Selected No.09 -->
+  <section class="card base">
+    <div class="card-head">
+      <span class="badge dark">元のデザイン（比較の基準）</span>
+      <h2>No.09：ヘリテージ・モダン（ブラッシュアップ前）</h2>
+      <p>こちらをベースに、下の 案1 〜 案4 へブラッシュアップしています。</p>
+    </div>
+    <div class="fb-grid">
+      <div class="side-box">
+        <div class="side-label">表（ライト背景・通常）</div>
+        <div class="img-wrap">
+          <img src="legacy_41_images/01_S1-A.jpg" alt="No.09 元デザイン 表">
+        </div>
+      </div>
+      <div class="side-box dark">
+        <div class="side-label">裏（ダーク背景・反転イメージ）</div>
+        <div class="img-wrap">
+          <img class="to-dark" src="legacy_41_images/01_S1-A.jpg" alt="No.09 元デザイン 裏">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V1 -->
+  <section class="card">
+    <div class="card-head">
+      <span class="badge">案 1 / 王道・正統完成版</span>
+      <h2>造形・比率の精密リファイン（黄金比カーブ）</h2>
+      <p>No.09の印象・配色をそのまま保ちながら、Cのゴールド弧と墨色弧を滑らかな真円・黄金比へ整え、Jの角度・文字バランスをプロ仕様に研ぎ澄ませた正統進化版。</p>
+    </div>
+    <div class="fb-grid">
+      <div class="side-box">
+        <div class="side-label">表（ライト背景・通常）</div>
+        <div class="img-wrap">
+          <img src="no09_brushup/no09_v1_golden_ratio.jpg" alt="案1 表">
+        </div>
+      </div>
+      <div class="side-box dark">
+        <div class="side-label">裏（ダーク背景・反転イメージ）</div>
+        <div class="img-wrap">
+          <img class="to-dark" src="no09_brushup/no09_v1_golden_ratio.jpg" alt="案1 裏">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V2 -->
+  <section class="card">
+    <div class="card-head">
+      <span class="badge">案 2 / 高級ジュエリー仕様</span>
+      <h2>右上の「J」にゴールドを連動させた一体感アップ版</h2>
+      <p>右上の「J」の縦棒にもシャープなシャンパンゴールドのファセット面を通し、左下のCからJへ光が抜けるような一体感と高級感を出したデザイン。</p>
+    </div>
+    <div class="fb-grid">
+      <div class="side-box">
+        <div class="side-label">表（ライト背景・通常）</div>
+        <div class="img-wrap">
+          <img src="no09_brushup/no09_v2_gold_linked_j.jpg" alt="案2 表">
+        </div>
+      </div>
+      <div class="side-box dark">
+        <div class="side-label">裏（ダーク背景・反転イメージ）</div>
+        <div class="img-wrap">
+          <img class="to-dark" src="no09_brushup/no09_v2_gold_linked_j.jpg" alt="案2 裏">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V3 -->
+  <section class="card">
+    <div class="card-head">
+      <span class="badge">案 3 / 今風・繊細洗練版</span>
+      <h2>軽やかスリム化 ＋ 桜色アコヤ真珠のテリ強化版</h2>
+      <p>CとJの線をスリムに洗練させて重たさを抜き、ほのかな桜色を帯びた上品なアコヤ真珠と余白の美しさを際立たせた、2026年らしい軽やかな高級感。</p>
+    </div>
+    <div class="fb-grid">
+      <div class="side-box">
+        <div class="side-label">表（ライト背景・通常）</div>
+        <div class="img-wrap">
+          <img src="no09_brushup/no09_v3_slim_akoya.jpg" alt="案3 表">
+        </div>
+      </div>
+      <div class="side-box dark">
+        <div class="side-label">裏（ダーク背景・反転イメージ）</div>
+        <div class="img-wrap">
+          <img class="to-dark" src="no09_brushup/no09_v3_slim_akoya.jpg" alt="案3 裏">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V4 -->
+  <section class="card">
+    <div class="card-head">
+      <span class="badge">案 4 / 名刺カラー完全統一</span>
+      <h2>甲府ワインボルドー × シャンパンゴールド版</h2>
+      <p>研ぎ澄ました造形そのままに、先ほど名刺でお選びいただいた甲府ワインボルドー（#5C1F2E）× シャンパンゴールド（#C8AE82）へ展開し、名刺・Web・BOXを統一。</p>
+    </div>
+    <div class="fb-grid">
+      <div class="side-box">
+        <div class="side-label">表（ライト背景・通常）</div>
+        <div class="img-wrap">
+          <img src="no09_brushup/no09_v4_kofu_bordeaux.jpg" alt="案4 表">
+        </div>
+      </div>
+      <div class="side-box dark">
+        <div class="side-label">裏（ダーク背景・反転イメージ）</div>
+        <div class="img-wrap">
+          <img class="to-dark" src="no09_brushup/no09_v4_kofu_bordeaux.jpg" alt="案4 裏">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
