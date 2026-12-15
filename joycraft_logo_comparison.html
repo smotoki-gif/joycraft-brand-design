@@ -3,45 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JOY CRAFT. — ロゴデザイン全49案 担当者比較ボード（表・裏 縦一覧）</title>
+<title>JOY CRAFT. ロゴ比較ボード（全49案・不採用で絞り込み）</title>
 <style>
-  :root {
-    --paper: #FBFAF7;
-    --bg: #F2EEE8;
-    --card: #FFFFFF;
-    --ink: #302E2A;
-    --muted: #6C655C;
-    --gold: #A68D6C;
-    --gold-deep: #806D53;
-    --bordeaux: #5C1F2E;
-    --dark: #2B2926;
-    --line: #DCD5C9;
-    --line-light: #EAE4DB;
-    --serif-en: Georgia, "Times New Roman", serif;
-    --serif-jp: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
-  }
-
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    background: #F0F2F5;
+    color: #222222;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.6;
   }
 
-  /* ===== Header ===== */
+  /* ===== Top Header (Clear & Readable) ===== */
   .top-header {
-    background: var(--dark);
-    color: #F6F3EC;
-    border-bottom: 3px solid var(--gold);
-    padding: 22px 28px;
+    background: #1F2937;
+    color: #FFFFFF;
+    padding: 18px 24px;
+    border-bottom: 4px solid #C8AE82;
   }
   .header-inner {
-    max-width: 1180px;
+    max-width: 1140px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -49,554 +31,384 @@
     justify-content: space-between;
     gap: 16px;
   }
-  .brand-title {
-    font-family: var(--serif-en);
-    font-size: clamp(20px, 2.4vw, 27px);
-    letter-spacing: 0.08em;
+  .header-title {
     margin: 0;
-    font-weight: 500;
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 700;
   }
-  .brand-title .dot { color: var(--gold); }
-  .brand-sub {
-    margin: 5px 0 0;
-    font-size: 12.5px;
-    color: #CFC8BE;
+  .header-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #D1D5DB;
   }
-  .header-links {
+
+  /* Big, Obvious Link Button to Business Cards */
+  .big-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2563EB;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 2px solid #93C5FD;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    transition: background 0.15s, transform 0.1s;
+  }
+  .big-link-btn:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+  }
+
+  /* ===== Sticky Simple Control Bar ===== */
+  .control-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #FFFFFF;
+    border-bottom: 2px solid #CBD5E1;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    padding: 14px 24px;
+  }
+  .control-inner {
+    max-width: 1140px;
+    margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .count-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .count-keep {
+    background: #ECFDF5;
+    color: #065F46;
+    border: 2px solid #10B981;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  .count-rej {
+    background: #FEF2F2;
+    color: #991B1B;
+    border: 2px solid #F87171;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  .control-btns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
   }
-  .header-link {
-    text-decoration: none;
-    color: #F6F3EC;
-    border: 1px solid rgba(166,141,108,0.6);
-    padding: 7px 14px;
-    font-size: 12px;
-    transition: background 0.15s;
-  }
-  .header-link:hover { background: rgba(166,141,108,0.22); }
-  .header-link.primary { background: var(--gold-deep); border-color: var(--gold-deep); }
 
-  /* ===== Legacy Base Logo Section (Top Reference) ===== */
-  .legacy-section {
-    max-width: 1180px;
-    margin: 26px auto 0;
-    padding: 0 24px;
+  /* Clear Standard Buttons */
+  .ui-btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: opacity 0.15s, transform 0.1s;
   }
-  .legacy-card {
+  .ui-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .ui-btn:active { transform: translateY(0); }
+
+  .btn-toggle-off {
     background: #FFFFFF;
-    border: 2px solid var(--gold);
-    padding: 22px 26px 26px;
-    box-shadow: 0 8px 24px rgba(48,46,42,0.06);
+    color: #1F2937;
+    border-color: #4B5563;
+  }
+  .btn-toggle-on {
+    background: #D97706;
+    color: #FFFFFF;
+    border-color: #B45309;
+  }
+  .btn-copy {
+    background: #0F766E;
+    color: #FFFFFF;
+    border-color: #0D9488;
+  }
+  .btn-reset {
+    background: #F3F4F6;
+    color: #374151;
+    border-color: #9CA3AF;
+  }
+
+  /* ===== Legacy Base Logo Section (Top) ===== */
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 24px 24px 80px;
+  }
+  .legacy-box {
+    background: #FFFFFF;
+    border: 3px solid #1F2937;
+    border-radius: 10px;
+    padding: 20px 24px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
   }
   .legacy-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
-    border-bottom: 1px solid var(--line-light);
+    margin-bottom: 16px;
     padding-bottom: 12px;
-    margin-bottom: 18px;
+    border-bottom: 2px solid #E5E7EB;
   }
   .legacy-badge {
-    display: inline-block;
-    background: var(--dark);
-    color: var(--gold);
-    font-family: var(--serif-en);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    padding: 4px 12px;
-    margin-right: 10px;
+    background: #1F2937;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 6px;
   }
-  .legacy-title {
-    font-family: var(--serif-jp);
-    font-size: 19px;
-    font-weight: 600;
+  .legacy-head h2 {
     margin: 0;
-    display: inline;
-  }
-  .legacy-note {
-    font-size: 12px;
-    color: var(--muted);
+    font-size: 20px;
+    font-weight: 700;
   }
   .legacy-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 16px;
   }
   @media (max-width: 760px) {
     .legacy-pair { grid-template-columns: 1fr; }
   }
-  .side-panel {
-    border: 1px solid var(--line);
-    background: var(--paper);
-    display: flex;
-    flex-direction: column;
+  .side-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FBFAF7;
   }
-  .side-panel.dark {
-    background: var(--dark);
-    border-color: var(--dark);
+  .side-box.dark {
+    background: #2B2926;
+    border-color: #2B2926;
   }
-  .side-bar {
-    padding: 6px 12px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    border-bottom: 1px solid var(--line-light);
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
+  .side-label {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #E5E7EB;
+    color: #1F2937;
   }
-  .side-panel.dark .side-bar {
-    border-bottom-color: rgba(255,255,255,0.12);
-    color: #CFC8BE;
+  .side-box.dark .side-label {
+    background: #111827;
+    color: #F3F4F6;
   }
-  .legacy-img-box {
-    height: 170px;
+  .legacy-imgs {
+    height: 165px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 28px;
-    padding: 16px 20px;
+    gap: 24px;
+    padding: 16px;
   }
-  .legacy-img-box img.full { max-height: 100px; max-width: 62%; object-fit: contain; }
-  .legacy-img-box img.mark { max-height: 92px; max-width: 28%; object-fit: contain; padding-left: 22px; border-left: 1px solid var(--line); }
-  .legacy-img-box.dark-box img {
+  .legacy-imgs img.full { max-height: 96px; max-width: 60%; object-fit: contain; }
+  .legacy-imgs img.mark { max-height: 90px; max-width: 28%; object-fit: contain; padding-left: 20px; border-left: 1px solid #CBD5E1; }
+  .legacy-imgs.dark-wrap img {
     background: #FFFFFF;
     padding: 10px 14px;
-    border-radius: 4px;
+    border-radius: 6px;
+    border-left: none;
   }
-  .legacy-img-box.dark-box img.mark { border-left: none; padding: 10px 12px; }
 
-  /* ===== Sticky Reviewer Toolbar ===== */
-  .toolbar-wrap {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    margin-top: 24px;
-    background: rgba(251,250,247,0.97);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 4px 14px rgba(48,46,42,0.05);
-  }
-  .toolbar {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .toolbar-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .chip-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-  .chip-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-right: 2px;
-  }
-  .chip {
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-    color: var(--ink);
-    padding: 5px 11px;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: var(--sans);
-  }
-  .chip:hover { border-color: var(--gold-deep); }
-  .chip.active {
-    background: var(--dark);
-    color: #FFFFFF;
-    border-color: var(--dark);
-  }
-  .reviewer-input {
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-    padding: 5px 10px;
-    font-size: 12px;
-    color: var(--ink);
-    width: 140px;
-    font-family: var(--sans);
-  }
-  .reviewer-input:focus { outline: none; border-color: var(--gold-deep); }
-  .stats-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .stat-pill {
-    font-size: 12px;
-    background: #ECE7DF;
-    padding: 5px 10px;
-    color: var(--ink);
+  /* ===== Guide Notice ===== */
+  .guide-note {
+    background: #EFF6FF;
+    border: 2px solid #93C5FD;
+    color: #1E3A8A;
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    font-size: 14px;
     font-weight: 600;
   }
-  .stat-pill span { color: var(--gold-deep); }
-  .action-btn {
-    border: 1px solid var(--dark);
-    background: var(--dark);
-    color: #FFFFFF;
-    padding: 6px 12px;
-    font-size: 12px;
-    cursor: pointer;
-    font-family: var(--sans);
-  }
-  .action-btn.secondary {
-    background: #FFFFFF;
-    color: var(--ink);
-    border-color: var(--line);
-  }
-  .action-btn:hover { opacity: 0.85; }
 
-  /* ===== Vertical List Container ===== */
-  main {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 26px 24px 80px;
-  }
+  /* ===== Vertical List ===== */
   .vertical-list {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 22px;
   }
 
-  /* ===== Proposal Row Card (Vertical Order + Front/Back Pair) ===== */
-  .proposal-row {
+  .logo-card {
     background: #FFFFFF;
-    border: 1px solid var(--line);
-    padding: 20px 24px 22px;
-    box-shadow: 0 4px 14px rgba(48,46,42,0.04);
-    transition: border-color 0.15s, box-shadow 0.15s;
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 18px 22px 22px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
   }
-  .proposal-row.rated-3 {
-    border: 2px solid var(--gold-deep);
-    box-shadow: 0 8px 24px rgba(128,109,83,0.14);
+  .logo-card.is-rejected {
+    background: #FEF2F2;
+    border-color: #EF4444;
+    border-style: dashed;
   }
-  .proposal-row.rated-2 {
-    border-left: 5px solid var(--gold);
-  }
-  .proposal-row.rated-1 {
-    opacity: 0.65;
+  .logo-card.is-rejected .fb-grid {
+    opacity: 0.55;
   }
 
-  .row-header {
+  .card-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    border-bottom: 1px solid var(--line-light);
-    padding-bottom: 12px;
+    padding-bottom: 14px;
     margin-bottom: 16px;
+    border-bottom: 2px solid #E5E7EB;
   }
-  .row-title-block {
+  .card-title-wrap {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
   }
   .num-badge {
-    background: var(--dark);
-    color: #F7EFE2;
-    font-family: var(--serif-en);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 4px 12px;
-    min-width: 68px;
+    background: #1F2937;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 6px;
+    min-width: 78px;
     text-align: center;
   }
   .num-badge.evo {
-    background: var(--bordeaux);
-    color: #FBF8F5;
+    background: #5C1F2E;
   }
-  .series-tag {
-    font-size: 11px;
-    padding: 3px 9px;
-    background: #F3EFE8;
-    border: 1px solid var(--line);
-    color: var(--muted);
-  }
-  .row-name {
-    font-family: var(--serif-jp);
-    font-size: 17px;
-    font-weight: 600;
-    margin: 0;
-    color: var(--ink);
-  }
-  .row-code {
-    font-family: var(--serif-en);
-    font-size: 11.5px;
-    color: var(--gold-deep);
-  }
-
-  .rate-bar {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .rate-btn {
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-    color: var(--muted);
-    padding: 6px 12px;
+  .status-pill {
     font-size: 12px;
-    cursor: pointer;
-    font-family: var(--sans);
-    transition: all 0.15s;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #E5E7EB;
+    color: #374151;
   }
-  .rate-btn:hover { border-color: var(--gold-deep); color: var(--ink); }
-  .rate-btn.active-3 { background: var(--dark); color: #F7EFE2; border-color: var(--dark); font-weight: 700; }
-  .rate-btn.active-2 { background: var(--gold); color: #FFFFFF; border-color: var(--gold); font-weight: 700; }
-  .rate-btn.active-1 { background: #E3DED5; color: var(--ink); border-color: #CCC5B9; }
+  .status-pill.rejected {
+    background: #DC2626;
+    color: #FFFFFF;
+  }
+  .card-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+  }
 
-  /* Front / Back Visual Pair */
+  /* Clear Reject / Restore Buttons */
+  .btn-reject {
+    background: #DC2626;
+    color: #FFFFFF;
+    border: 2px solid #991B1B;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(220,38,38,0.28);
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-reject:hover { background: #B91C1C; transform: translateY(-1px); }
+
+  .btn-restore {
+    background: #16A34A;
+    color: #FFFFFF;
+    border: 2px solid #15803D;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(22,163,74,0.28);
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-restore:hover { background: #15803D; transform: translateY(-1px); }
+
+  /* Front & Back Side-by-Side */
   .fb-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
-    margin-bottom: 14px;
   }
   @media (max-width: 760px) {
     .fb-grid { grid-template-columns: 1fr; }
   }
-  .fb-box {
-    border: 1px solid var(--line-light);
-    background: var(--paper);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .fb-box.back-side {
-    background: var(--dark);
-    border-color: var(--dark);
-  }
-  .fb-caption {
-    padding: 6px 12px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    border-bottom: 1px solid var(--line-light);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .fb-box.back-side .fb-caption {
-    color: #CFC8BE;
-    border-bottom-color: rgba(255,255,255,0.12);
-  }
-  .fb-img-stage {
+  .fb-img-wrap {
     aspect-ratio: 16 / 9;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    cursor: zoom-in;
-    position: relative;
   }
-  .fb-img-stage img {
+  .fb-img-wrap img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
-    transition: transform 0.25s ease;
   }
-  .fb-img-stage:hover img { transform: scale(1.03); }
-
-  /* Dark-side visual rendering */
-  .fb-box.back-side .fb-img-stage img.invert-to-dark {
+  .side-box.dark .fb-img-wrap img.invert-to-dark {
     filter: invert(1) hue-rotate(180deg) brightness(1.06) contrast(1.04);
     mix-blend-mode: screen;
   }
-  .fb-box.front-side .fb-img-stage img.invert-to-light {
+  .side-box.light .fb-img-wrap img.invert-to-light {
     filter: invert(1) hue-rotate(180deg) brightness(1.04);
     mix-blend-mode: multiply;
   }
 
-  /* Row Footer: Description, Colors, Reviewer Memo */
-  .row-footer {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 16px;
-    align-items: center;
-  }
-  @media (max-width: 760px) {
-    .row-footer { grid-template-columns: 1fr; }
-  }
-  .row-desc {
-    font-size: 12.5px;
-    color: var(--muted);
-    margin: 0;
-  }
-  .color-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 6px;
-    flex-wrap: wrap;
-  }
-  .c-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 10.5px;
-    color: var(--muted);
-    background: var(--paper);
-    border: 1px solid var(--line-light);
-    padding: 1px 6px;
-  }
-  .c-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,0,0,0.15);
-    display: inline-block;
-  }
-  .memo-wrap {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .memo-input {
-    flex: 1;
-    border: 1px solid var(--line);
-    background: var(--paper);
-    padding: 8px 11px;
-    font-size: 12.5px;
-    color: var(--ink);
-    font-family: var(--sans);
-  }
-  .memo-input:focus { outline: none; border-color: var(--gold-deep); background: #FFFFFF; }
-  .compare-old-btn {
-    border: 1px solid var(--line);
-    background: #FFFFFF;
-    color: var(--ink);
-    padding: 8px 11px;
-    font-size: 11.5px;
-    cursor: pointer;
-    white-space: nowrap;
-    font-family: var(--sans);
-  }
-  .compare-old-btn:hover { border-color: var(--dark); background: var(--dark); color: #FFFFFF; }
-
-  .empty-state {
-    display: none;
-    text-align: center;
-    padding: 48px 20px;
-    color: var(--muted);
-    background: #FFFFFF;
-    border: 1px dashed var(--line);
-  }
-
-  /* ===== Modal (Before/After Zoom) ===== */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(25,24,22,0.82);
-    z-index: 120;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    background: var(--paper);
-    border: 1px solid var(--gold);
-    max-width: 1120px;
-    width: 100%;
-    max-height: 92vh;
-    overflow-y: auto;
-    padding: 22px 26px;
-  }
-  .modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 10px;
-    margin-bottom: 18px;
-  }
-  .modal-head h3 {
-    font-family: var(--serif-jp);
-    font-weight: 600;
-    margin: 0;
-    font-size: 18px;
-  }
-  .modal-close {
-    background: var(--dark);
-    color: #FFFFFF;
-    border: none;
-    padding: 6px 14px;
-    cursor: pointer;
-    font-size: 12px;
-  }
-  .modal-compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-  }
-  @media (max-width: 760px) {
-    .modal-compare { grid-template-columns: 1fr; }
-  }
-  .modal-col {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    padding: 14px;
-  }
-  .modal-col h4 {
-    margin: 0 0 10px;
+  .card-desc {
+    margin: 12px 0 0;
     font-size: 13px;
-    color: var(--gold-deep);
+    color: #4B5563;
   }
-  .modal-col img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    background: var(--paper);
-    border: 1px solid var(--line-light);
-    display: block;
+
+  .empty-box {
+    display: none;
+    background: #FFFFFF;
+    border: 2px dashed #9CA3AF;
+    border-radius: 10px;
+    padding: 48px 20px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #4B5563;
   }
 
   .toast {
     position: fixed;
-    top: 20px;
+    bottom: 24px;
     right: 24px;
-    background: var(--dark);
+    background: #111827;
     color: #FFFFFF;
-    border-left: 3px solid var(--gold);
-    padding: 10px 18px;
-    font-size: 12.5px;
-    z-index: 200;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s;
+    z-index: 200;
   }
   .toast.show { opacity: 1; }
-
-  @media print {
-    .toolbar-wrap, .header-links, .compare-old-btn, .toast { display: none !important; }
-    body { background: #FFFFFF; }
-    .proposal-row, .legacy-card { page-break-inside: avoid; box-shadow: none; }
-    .fb-box.back-side, .side-panel.dark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
 </style>
 </head>
 <body>
@@ -604,139 +416,84 @@
 <header class="top-header">
   <div class="header-inner">
     <div>
-      <h1 class="brand-title">JOY CRAFT<span class="dot">.</span> LOGO COMPARISON SHEET</h1>
-      <p class="brand-sub">有限会社ジョイ・クラフト — 旧ロゴ基準 ＋ 全49案（新・今風進化8案 ＋ 既存41案）表裏・縦一覧 担当者比較ボード</p>
+      <h1 class="header-title">JOY CRAFT. ロゴ比較ボード（全49案）</h1>
+      <p class="header-sub">上から順番に見て「不採用にする」を押すと一覧から消え、候補を絞り込めます（保存は自動）</p>
     </div>
-    <div class="header-links">
-      <a href="joycraft_business_cards.html" class="header-link primary">名刺デザイン5案（表裏）を見る</a>
-      <a href="joycraft_evolution_comparison.html" class="header-link">実サイト装着シミュレーター</a>
-    </div>
+    <a href="joycraft_business_cards.html" class="big-link-btn">
+      名刺デザイン5案（表・裏）の確認サイトを開く ↗
+    </a>
   </div>
 </header>
 
-<!-- TOP: Base Legacy Logo Reference -->
-<section class="legacy-section">
-  <div class="legacy-card">
-    <div class="legacy-head">
-      <div>
-        <span class="legacy-badge">BASE / 比較基準</span>
-        <h2 class="legacy-title">基となった旧デザイン ロゴ（オリジナル原本）</h2>
-      </div>
-      <span class="legacy-note">以下の全49案（No.01〜No.49）は、この旧ロゴ「J + C + 真珠」のDNAを基に展開しています</span>
+<div class="control-bar">
+  <div class="control-inner">
+    <div class="count-status">
+      <span class="count-keep">残っている候補：<span id="keepCount">49</span> 件 / 全49件</span>
+      <span class="count-rej">不採用：<span id="rejCount">0</span> 件</span>
     </div>
-    <div class="legacy-pair">
-      <div class="side-panel">
-        <div class="side-bar">
-          <span>表（ライト背景・通常）</span>
-          <span>旧ロゴ全体 ＋ シンボル単体</span>
-        </div>
-        <div class="legacy-img-box">
-          <img class="full" src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ全体">
-          <img class="mark" src="旧ロゴ/J.JPG" alt="旧ロゴシンボル">
-        </div>
-      </div>
-      <div class="side-panel dark">
-        <div class="side-bar">
-          <span>裏（ダーク背景での配置イメージ）</span>
-          <span>白地ベース配置</span>
-        </div>
-        <div class="legacy-img-box dark-box">
-          <img class="full" src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ全体（ダーク地上）">
-          <img class="mark" src="旧ロゴ/J.JPG" alt="旧ロゴシンボル（ダーク地上）">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Sticky Reviewer Toolbar -->
-<div class="toolbar-wrap">
-  <div class="toolbar">
-    <div class="toolbar-row">
-      <div class="chip-group" id="seriesFilters">
-        <span class="chip-label">表示：</span>
-        <button class="chip active" data-series="all">すべて (49)</button>
-        <button class="chip" data-series="evo">★ 新・今風進化 (8)</button>
-        <button class="chip" data-series="legacy_all">既存41案すべて (41)</button>
-        <button class="chip" data-series="s1">第1弾 (3)</button>
-        <button class="chip" data-series="s2">第2弾：現行ベース (20)</button>
-        <button class="chip" data-series="s3">第3弾：新カラー (12)</button>
-        <button class="chip" data-series="s4">第4弾：新造形 (6)</button>
-      </div>
-      <div class="chip-group">
-        <span class="chip-label">担当者名：</span>
-        <input id="reviewerName" class="reviewer-input" type="text" placeholder="お名前を入力">
-      </div>
-    </div>
-
-    <div class="toolbar-row">
-      <div class="chip-group" id="rateFilters">
-        <span class="chip-label">評価絞込：</span>
-        <button class="chip active" data-rate="all">すべて</button>
-        <button class="chip" data-rate="3">◎ 最有力</button>
-        <button class="chip" data-rate="2plus">◎＋○ 候補</button>
-        <button class="chip" data-rate="0">未評価</button>
-        <button class="chip" data-rate="1">△ 見送り</button>
-      </div>
-      <div class="stats-actions">
-        <div class="stat-pill" id="statsSummary">評価済 <span>0</span>/49 ｜ ◎ <span>0</span> ｜ ○ <span>0</span> ｜ △ <span>0</span></div>
-        <button class="action-btn" id="copyBtn">評価結果をコピー</button>
-        <button class="action-btn secondary" id="csvBtn">CSV出力</button>
-        <button class="action-btn secondary" onclick="window.print()">印刷 / PDF</button>
-        <button class="action-btn secondary" id="resetBtn">リセット</button>
-      </div>
+    <div class="control-btns">
+      <button id="toggleRejectedBtn" class="ui-btn btn-toggle-off">不採用を表示（0件）</button>
+      <button id="copyRemainingBtn" class="ui-btn btn-copy">残った候補をコピー</button>
+      <button id="resetBtn" class="ui-btn btn-reset">すべて元に戻す</button>
     </div>
   </div>
 </div>
 
-<!-- Main Vertical List (No.01 to No.49) -->
-<main>
-  <div class="vertical-list" id="logoList"></div>
-  <div class="empty-state" id="emptyState">条件に一致するロゴ案がありません。フィルターを変更してください。</div>
-</main>
-
-<!-- Compare with Legacy Modal -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3 id="modalTitle">旧ロゴとの拡大比較</h3>
-      <button class="modal-close" id="modalClose">閉じる ✕</button>
+<div class="container">
+  <!-- TOP: Base Legacy Logo -->
+  <section class="legacy-box">
+    <div class="legacy-head">
+      <span class="legacy-badge">比較の基準</span>
+      <h2>基となった旧デザイン ロゴ（オリジナル）</h2>
     </div>
-    <div id="modalBody"></div>
+    <div class="legacy-pair">
+      <div class="side-box light">
+        <div class="side-label">表（白・ライト背景）</div>
+        <div class="legacy-imgs">
+          <img class="full" src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ全体">
+          <img class="mark" src="旧ロゴ/J.JPG" alt="旧ロゴシンボル">
+        </div>
+      </div>
+      <div class="side-box dark">
+        <div class="side-label">裏（黒・ダーク背景）</div>
+        <div class="legacy-imgs dark-wrap">
+          <img class="full" src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ全体（ダーク背景）">
+          <img class="mark" src="旧ロゴ/J.JPG" alt="旧ロゴシンボル（ダーク背景）">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="guide-note">
+    使い方：上から順に表・裏を見比べて、候補から外すものは右上の赤い「✕ 不採用にする」ボタンを押してください。消した案を確認・復活させたいときは、上の「不採用を表示」ボタンを押します。
+  </div>
+
+  <!-- Vertical List of 49 Logos -->
+  <div class="vertical-list" id="logoList"></div>
+  <div class="empty-box" id="emptyBox">
+    すべての案が不採用になっています。<br>上の「不採用を表示」または「すべて元に戻す」ボタンを押してください。
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const ALL_LOGOS = [{"num":"No.01","origId":"EVO-01","series":"evo","seriesLabel":"新・今風進化8案","title":"洗練ミニマル・ジオメトリ（王道・正統進化）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"旧ロゴの「C＋パール＋斜めJ」の構成を最も忠実に継承しつつ、真円ベースの幾何学比率とマットゴールドへ研ぎ澄ませた王道の正統進化案。","src":"new_evolution_logos/evo_01_minimal_geometry.jpg"},{"num":"No.02","origId":"EVO-02","series":"evo","seriesLabel":"新・今風進化8案","title":"繊細モノライン・クラフト（極細ライン）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"ジュエリーの華奢な地金や公式サイトの1px罫線と共鳴する均一な極細ラインでJとCを再構築。空気感と余白美のある今風ミニマル案。","src":"new_evolution_logos/evo_02_fine_monoline.jpg"},{"num":"No.03","origId":"EVO-03","series":"evo","seriesLabel":"新・今風進化8案","title":"ネガティブスペース・パール（完全フラット）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"グラデーションを排し、JとCが作る「余白の真円」と繊細な三日月ハイライトだけで真珠を表現。刻印・箔押し・ファビコンで最強の視認性。","src":"new_evolution_logos/evo_03_negative_space.jpg"},{"num":"No.04","origId":"EVO-04","series":"evo","seriesLabel":"新・今風進化8案","title":"シルクリボン・フロー（優雅メゾン調）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"公式サイトの白シルクと真珠の映像から着想を得て、優美なカリグラフィ曲線でパールを包み込むラグジュアリーメゾン調の進化案。","src":"new_evolution_logos/evo_04_silk_ribbon.jpg"},{"num":"No.05","origId":"EVO-05","series":"evo","seriesLabel":"新・今風進化8案","title":"建築的セリフ・モノグラム（老舗の品格）","colors":["#302E2A","#806D53","#FBFAF7"],"desc":"旧ロゴのJとCを格調高いハイコントラスト・セリフ体で組み替え、Cの懐にパールを添えたエディトリアル調モノグラム。","src":"new_evolution_logos/evo_05_architectural_serif.jpg"},{"num":"No.06","origId":"EVO-06","series":"evo","seriesLabel":"新・今風進化8案","title":"甲府ファセット・エッジ（宝石カット造形）","colors":["#302E2A","#806D53","#FBFAF7"],"desc":"宝石研磨の街・山梨甲府のクラフトマンシップを象徴するファセットカット（切子面）の幾何学構造でJとCを再解釈した個性派案。","src":"new_evolution_logos/evo_06_kofu_facet.jpg"},{"num":"No.07","origId":"EVO-07","series":"evo","seriesLabel":"新・今風進化8案","title":"ソフトパール・ヘイロー（真珠層の光輪）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"真珠層（テリ）の重なりを繊細な二重の円弧で描き、右側のスリムなJラインと調和させた軽やかで上品なバランス型進化案。","src":"new_evolution_logos/evo_07_pearl_halo.jpg"},{"num":"No.08","origId":"EVO-08","series":"evo","seriesLabel":"新・今風進化8案","title":"コンテンポラリー・メゾン印章（円形エンブレム）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"進化させたJC＋パールモノグラムを極細シャンパンゴールドの円形フレームに収めた現代的メゾン印章。BOX・保証書・SNSアイコンに最適。","src":"new_evolution_logos/evo_08_modern_emblem.jpg"},{"num":"No.09","origId":"S1-A","series":"s1","seriesLabel":"第1弾：初回提案","title":"案A：ヘリテージ・モダン（正統進化）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"現行ロゴの象徴的な「斜めカッティングのJ・C＋真珠」のシルエットをそのまま継承し、サイト準拠のウォームチャコール×シャンパンゴールド、自然な光沢のアコヤ真珠、品格あるセリフ体「JOY CRAFT.」へ刷新。","src":"legacy_41_images/01_S1-A.jpg"},{"num":"No.10","origId":"S1-B","series":"s1","seriesLabel":"第1弾：初回提案","title":"案B：ミニマル・ラグジュアリー・モノグラム","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"「J」と「C」を繊細なシャンパンゴールドのラインで重ねた王道ジュエリー・モノグラムに再構築。中央の石座で一粒の真珠をそっと抱く意匠で、ケース箔押し・保証書・名刺に最適。","src":"legacy_41_images/02_S1-B.jpg"},{"num":"No.11","origId":"S1-C","series":"s1","seriesLabel":"第1弾：初回提案","title":"案C：コンテンポラリー・エディトリアル（明暗展開）","colors":["#302E2A","#A68D6C","#34332F"],"desc":"真珠を包む柔らかな弧（三日月・石座）をミニマルに抽象化。コーポレートサイトのヘッダー（明背景 #FBFAF7）とフッター（暗背景 #34332F）の双方での見え方を並べて確認できる展開案。","src":"legacy_41_images/03_S1-C.jpg"},{"num":"No.12","origId":"S2-01","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.01：ヘリテージ・スタンダード","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"チャコール×ゴールドの繊細な内縁ライン＋アコヤ真珠。現行シルエットを忠実に格上げした、サイトヘッダーや名刺の第一候補。","src":"legacy_41_images/04_S2-01.jpg"},{"num":"No.13","origId":"S2-02","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.02：シャンパンゴールド箔押し調","colors":["#A68D6C","#806D53","#302E2A"],"desc":"マーク全体を品のあるサテンゴールドに統一。ジュエリーケース箔押し・ギフト包装・下げ札で美しく映えるラグジュアリー仕様。","src":"legacy_41_images/05_S2-02.jpg"},{"num":"No.14","origId":"S2-03","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.03：縦組みスタック版","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"マークを中央上部に配した安定感ある縦組みレイアウト。名刺・封筒・ショッパー・パッケージ中央配置に最適。","src":"legacy_41_images/06_S2-03.jpg"},{"num":"No.15","origId":"S2-04","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.04：ダーク／フッター展開版","colors":["#34332F","#A68D6C","#F3F0E9"],"desc":"サイトフッター色（#34332F）や黒系ジュエリーボックスに映える、ゴールド×オフホワイトの反転展開仕様。","src":"legacy_41_images/07_S2-04.jpg"},{"num":"No.16","origId":"S2-05","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.05：日本語社名併記・フォーマル版","colors":["#302E2A","#806D53","#FBFAF7"],"desc":"明朝体の「有限会社ジョイ・クラフト」を美しく併記。公式書類・会社案内・請求書・見積書など国内BtoB実務向け。","src":"legacy_41_images/08_S2-05.jpg"},{"num":"No.17","origId":"S2-06","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.06：スリム・ジオメトリック","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"現行マークの骨格を細身の幾何学ラインにシェイプアップ。重厚さを抑え、軽やかで洗練されたモダンジュエリー感を演出。","src":"legacy_41_images/09_S2-06.jpg"},{"num":"No.18","origId":"S2-07","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.07：ファイン・ゴールドアウトライン","colors":["#A68D6C","#302E2A","#FBFAF7"],"desc":"繊細な二重ゴールドの線画で現行シルエットを表現。余白の美しさとハイジュエリーらしい繊細さを強調。","src":"legacy_41_images/10_S2-07.jpg"},{"num":"No.19","origId":"S2-08","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.08：フラット・モダンベクター","colors":["#302E2A","#A68D6C","#F4EFE6"],"desc":"グラデーションを排した完全フラット2色設計。スタンプ・刺繍・レーザー刻印・極小アイコンでも潰れない高い実用性。","src":"legacy_41_images/11_S2-08.jpg"},{"num":"No.20","origId":"S2-09","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.09：フローイング・シルクリボン","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"現行マークの角を柔らかな筆致・リボン曲線に昇華し、真珠を優しく包み込むエレガントな造形へカスタマイズ。","src":"legacy_41_images/12_S2-09.jpg"},{"num":"No.21","origId":"S2-10","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.10：サーキュラー・エンブレム","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"現行マークを二重ゴールドリングに収めた紋章・シーリング風デザイン。品質保証書・商品タグ・SNSアイコンに好適。","src":"legacy_41_images/13_S2-10.jpg"},{"num":"No.22","origId":"S2-11","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.11：ミッドナイトネイビー × ゴールド","colors":["#1D283A","#B09774","#FBFAF7"],"desc":"現行ロゴのネイビーDNAを尊重し、深みのある濃紺×ゴールドへ高級化。既存顧客にも違和感なく移行できる王道案。","src":"legacy_41_images/14_S2-11.jpg"},{"num":"No.23","origId":"S2-12","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.12：ローズゴールド × さくらアコヤ","colors":["#B88F80","#5B534C","#FBFAF7"],"desc":"現行のピンク真珠を上質な桜色干渉色のアコヤ真珠＆アンティークローズゴールドに刷新。華やかさと品の良さを両立。","src":"legacy_41_images/15_S2-12.jpg"},{"num":"No.24","origId":"S2-13","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.13：黒蝶真珠（タヒチアン）× ゴールド","colors":["#A68D6C","#302E2A","#4A5952"],"desc":"事業内容の「黒蝶真珠」を象徴するピーコック調ブラックパール×ヘアラインゴールド。圧倒的な存在感とプロフェッショナル感。","src":"legacy_41_images/16_S2-13.jpg"},{"num":"No.25","origId":"S2-14","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.14：ウォームトープ × 白蝶ゴールド","colors":["#6C655C","#C8BAA6","#FBFAF7"],"desc":"サイトのトープ色×温かなクリームゴールド真珠。パールジュエリーだけでなくファッション小物事業とも自然に調和。","src":"legacy_41_images/17_S2-14.jpg"},{"num":"No.26","origId":"S2-15","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.15：モノクローム・インク","colors":["#302E2A","#FBFAF7"],"desc":"墨黒単色で真珠を余白とハイライト線で表現。モノクロ印刷・伝票・刻印・型押しなどの基準版として万能。","src":"legacy_41_images/18_S2-15.jpg"},{"num":"No.27","origId":"S2-16","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.16：クラシック・セリフ（Joy Craft）","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"現行ロゴと同じ「Joy Craft」表記（大文字＋小文字）をハイコントラストな高級セリフ体へ昇華。親しみやすさと気品を両立。","src":"legacy_41_images/19_S2-16.jpg"},{"num":"No.28","origId":"S2-17","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.17：モダン・サンセリフ","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"すっきりとした細身ジオメトリック・サンセリフ体。海外展開や現代的・ミニマルな印象を重視する場合におすすめ。","src":"legacy_41_images/20_S2-17.jpg"},{"num":"No.29","origId":"S2-18","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.18：エディトリアル縦罫線区切り","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"マークと社名を繊細なゴールドの縦ラインで区切る雑誌・カタログ調レイアウト。整理されたプロフェッショナルな印象。","src":"legacy_41_images/21_S2-18.jpg"},{"num":"No.30","origId":"S2-19","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.19：甲府ヘリテージ・クレスト","colors":["#302E2A","#A68D6C","#FBFAF7"],"desc":"現行マーク内に繊細な唐草彫金風装飾を施し、「FROM KOFU, JAPAN」を添えた老舗ジュエラー・工芸品テイスト。","src":"legacy_41_images/22_S2-19.jpg"},{"num":"No.31","origId":"S2-20","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.20：ブランド＆ファビコン展開システム","colors":["#302E2A","#A68D6C","#F0EDE7"],"desc":"横組みメインロゴ＋Webファビコン／SNSアイコン（明・暗）＋配色規定をまとめた、実運用をイメージしやすい設計シート案。","src":"legacy_41_images/23_S2-20.jpg"},{"num":"No.32","origId":"S3-01","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 01：ディープ・オーシャンティール × ゴールド","colors":["#113F47","#C5A46D","#F8F9F8"],"desc":"真珠を育む深い海×金細工。知性とハイジュエリーの品格を両立し、Webサイト全体を刷新しても映える気品あるティール。","src":"legacy_41_images/24_S3-01.jpg"},{"num":"No.33","origId":"S3-02","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 02：アコヤ・シェルミント × スレート","colors":["#5FA098","#253036","#FFFFFF"],"desc":"透明感・清廉さ・モダンなブライダル＆パールジュエリー感。若々しく洗練された印象へイメージチェンジしたい場合に最適。","src":"legacy_41_images/25_S3-02.jpg"},{"num":"No.34","origId":"S3-03","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 03：ロイヤル・プルシアンブルー × プラチナ","colors":["#16325B","#B2BCC7","#F7F9FC"],"desc":"現行ネイビーを凛とした王道ブルー×プラチナ銀へ格上げ。誠実さと清潔感があり、BtoB 取引先からの信頼感抜群。","src":"legacy_41_images/26_S3-03.jpg"},{"num":"No.35","origId":"S3-04","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 04：甲府ワイン・ボルドー × シャンパン","colors":["#5C1F2E","#C8AE82","#FBF8F5"],"desc":"山梨・甲府のワイン文化と欧州老舗メゾンの格調を融合。華やかで記憶に残る、百貨店・高級ラインにふさわしい配色。","src":"legacy_41_images/27_S3-04.jpg"},{"num":"No.36","origId":"S3-05","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 05：ヘリテージ・エメラルド × ゴールド","colors":["#183D33","#BFA16A","#F9F8F4"],"desc":"深緑×アンティークゴールドの重厚な老舗ジュエラー感。揺るぎない格式と安心感を演出するクラシック・ラグジュアリー。","src":"legacy_41_images/28_S3-05.jpg"},{"num":"No.37","origId":"S3-06","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 06：さくらコーラル × ローズゴールド","colors":["#C97B74","#B58376","#3D2C2E"],"desc":"アコヤ真珠の桜色干渉色と社名の「よろこび（Joy）」を表現。温かみと華やかさのあるフェミニンなブランドカラー。","src":"legacy_41_images/29_S3-06.jpg"},{"num":"No.38","origId":"S3-07","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 07：パールモーブ × サテンシルバー","colors":["#6B5B6E","#B9B4BE","#FAF8FB"],"desc":"都会的でシックなくすみパープル×銀。パールだけでなくバッグ・ストール等のファッション小物事業とも抜群の相性。","src":"legacy_41_images/30_S3-07.jpg"},{"num":"No.39","origId":"S3-08","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 08：甲府テラコッタ × ブロンズ","colors":["#9E4F3B","#A87C52","#2E221E"],"desc":"「モノづくり（Craft）」の温もり・職人技・ファッション雑貨の洗練を伝える、他社とかぶりにくい個性派の暖色パレット。","src":"legacy_41_images/31_S3-08.jpg"},{"num":"No.40","origId":"S3-09","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 09：サファイア・コバルト × パールホワイト","colors":["#1B4B8A","#141E30","#FFFFFF"],"desc":"鮮烈なコバルトブルー×モダン・サンセリフ体。爽やかで力強いグローバル企業・次世代卸売ブランドとしての推進力を表現。","src":"legacy_41_images/32_S3-09.jpg"},{"num":"No.41","origId":"S3-10","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 10：ボタニカル・セージ × ペールゴールド","colors":["#5A6E5F","#C7B38B","#F8F9F6"],"desc":"自然が育む真珠のサステナブルな美しさを象徴。穏やかで現代的なライフスタイルブランド感のある優しいグリーン。","src":"legacy_41_images/33_S3-10.jpg"},{"num":"No.42","origId":"S3-11","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 11：インペリアル・プラム × サテンゴールド","colors":["#3C2142","#CFA96E","#FAF8FA"],"desc":"高貴さと特別な日のフォーマルジュエリーを思わせる濃紫×金。ハイエンド市場・催事・展示会パネルで強く目を引く気品。","src":"legacy_41_images/34_S3-11.jpg"},{"num":"No.43","origId":"S3-12","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 12：オーロラ真珠 × グラファイト","colors":["#2C3035","#D8E6E8","#F3D8E0"],"desc":"真珠の「テリ（虹色の干渉色）」そのものをコーポレートカラーに据えた次世代ラグジュアリー。ピリオドまで真珠仕様。","src":"legacy_41_images/35_S3-12.jpg"},{"num":"No.44","origId":"S4-01","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 01：シェル・クレセント（貝殻と重なる弧）","colors":["#123C45","#C5A46D","#FAF9F6"],"desc":"深い海のティールとゴールドの2つの三日月が重なり、「真珠を育む貝」と「向かい合うC」を優美に表現した王道新シンボル。","src":"legacy_41_images/36_S4-01.jpg"},{"num":"No.45","origId":"S4-02","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 02：パールリング・モノグラム（指輪×JC）","colors":["#2C2A27","#B89574","#FBFAF7"],"desc":"現行の「J・C」を立体的なパールリングの造形へ昇華。頂点の爪留めで真珠を掲げる、ハイジュエラーらしい気品ある紋章。","src":"legacy_41_images/37_S4-02.jpg"},{"num":"No.46","origId":"S4-03","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 03：水引・和モダン結び（甲府の手仕事とご縁）","colors":["#192841","#B79A6B","#F9F7F2"],"desc":"日本の伝統「水引・家紋」から着想。藍×金の繊細な結びの中心に真珠を据え、「よろこび（Joy）・ご縁・職人技（Craft）」を体現。","src":"legacy_41_images/38_S4-03.jpg"},{"num":"No.47","origId":"S4-04","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 04：ファセット宝石×真珠（宝石の街・甲府）","colors":["#173A32","#C4A670","#FAF9F5"],"desc":"宝石研磨の産地・甲府を象徴する多面カット（八角形）の中に「C」の開口部と柔らかな真珠を配した、幾何学×自然美のモダン造形。","src":"legacy_41_images/39_S4-04.jpg"},{"num":"No.48","origId":"S4-05","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 05：タイポグラフィック・メゾン（文字が主役）","colors":["#581E2C","#C7AC7F","#FBF8F5"],"desc":"欧州老舗メゾン風に独立マークを置かず、JOY の「O」をゴールドの三日月石座に抱かれた真珠に見立てた、洗練されたロゴタイプ特化案。","src":"legacy_41_images/40_S4-05.jpg"},{"num":"No.49","origId":"S4-06","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 06：ミニマル・パールオービット（光輪と軌道）","colors":["#282C30","#B8A992","#FFFFFF"],"desc":"ネックレスの曲線と真珠の輝きを、極細の楕円ライン1本＋オーロラ真珠だけで詩的に表現。Joy Craft表記を活かした次世代ミニマル案。","src":"legacy_41_images/41_S4-06.jpg"}];
+const ALL_LOGOS = [{"num":"No.01","origId":"EVO-01","series":"evo","seriesLabel":"新・今風進化","title":"洗練ミニマル・ジオメトリ（王道・正統進化）","desc":"旧ロゴの「C＋パール＋斜めJ」の構成を最も忠実に継承しつつ、真円ベースの幾何学比率とマットゴールドへ研ぎ澄ませた王道の正統進化案。","src":"new_evolution_logos/evo_01_minimal_geometry.jpg"},{"num":"No.02","origId":"EVO-02","series":"evo","seriesLabel":"新・今風進化","title":"繊細モノライン・クラフト（極細ライン）","desc":"ジュエリーの華奢な地金や公式サイトの1px罫線と共鳴する均一な極細ラインでJとCを再構築。空気感と余白美のある今風ミニマル案。","src":"new_evolution_logos/evo_02_fine_monoline.jpg"},{"num":"No.03","origId":"EVO-03","series":"evo","seriesLabel":"新・今風進化","title":"ネガティブスペース・パール（完全フラット）","desc":"グラデーションを排し、JとCが作る「余白の真円」と繊細な三日月ハイライトだけで真珠を表現。刻印・箔押し・ファビコンで最強の視認性。","src":"new_evolution_logos/evo_03_negative_space.jpg"},{"num":"No.04","origId":"EVO-04","series":"evo","seriesLabel":"新・今風進化","title":"シルクリボン・フロー（優雅メゾン調）","desc":"公式サイトの白シルクと真珠の映像から着想を得て、優美なカリグラフィ曲線でパールを包み込むラグジュアリーメゾン調の進化案。","src":"new_evolution_logos/evo_04_silk_ribbon.jpg"},{"num":"No.05","origId":"EVO-05","series":"evo","seriesLabel":"新・今風進化","title":"建築的セリフ・モノグラム（老舗の品格）","desc":"旧ロゴのJとCを格調高いハイコントラスト・セリフ体で組み替え、Cの懐にパールを添えたエディトリアル調モノグラム。","src":"new_evolution_logos/evo_05_architectural_serif.jpg"},{"num":"No.06","origId":"EVO-06","series":"evo","seriesLabel":"新・今風進化","title":"甲府ファセット・エッジ（宝石カット造形）","desc":"宝石研磨の街・山梨甲府のクラフトマンシップを象徴するファセットカット（切子面）の幾何学構造でJとCを再解釈した個性派案。","src":"new_evolution_logos/evo_06_kofu_facet.jpg"},{"num":"No.07","origId":"EVO-07","series":"evo","seriesLabel":"新・今風進化","title":"ソフトパール・ヘイロー（真珠層の光輪）","desc":"真珠層（テリ）の重なりを繊細な二重の円弧で描き、右側のスリムなJラインと調和させた軽やかで上品なバランス型進化案。","src":"new_evolution_logos/evo_07_pearl_halo.jpg"},{"num":"No.08","origId":"EVO-08","series":"evo","seriesLabel":"新・今風進化","title":"コンテンポラリー・メゾン印章（円形エンブレム）","desc":"進化させたJC＋パールモノグラムを極細シャンパンゴールドの円形フレームに収めた現代的メゾン印章。BOX・保証書・SNSアイコンに最適。","src":"new_evolution_logos/evo_08_modern_emblem.jpg"},{"num":"No.09","origId":"S1-A","series":"s1","seriesLabel":"第1弾：初回提案","title":"案A：ヘリテージ・モダン（正統進化）","desc":"現行ロゴの象徴的な「斜めカッティングのJ・C＋真珠」のシルエットをそのまま継承し、サイト準拠のウォームチャコール×シャンパンゴールド、自然な光沢のアコヤ真珠、品格あるセリフ体「JOY CRAFT.」へ刷新。","src":"legacy_41_images/01_S1-A.jpg"},{"num":"No.10","origId":"S1-B","series":"s1","seriesLabel":"第1弾：初回提案","title":"案B：ミニマル・ラグジュアリー・モノグラム","desc":"「J」と「C」を繊細なシャンパンゴールドのラインで重ねた王道ジュエリー・モノグラムに再構築。中央の石座で一粒の真珠をそっと抱く意匠で、ケース箔押し・保証書・名刺に最適。","src":"legacy_41_images/02_S1-B.jpg"},{"num":"No.11","origId":"S1-C","series":"s1","seriesLabel":"第1弾：初回提案","title":"案C：コンテンポラリー・エディトリアル（明暗展開）","desc":"真珠を包む柔らかな弧（三日月・石座）をミニマルに抽象化。コーポレートサイトのヘッダー（明背景 #FBFAF7）とフッター（暗背景 #34332F）の双方での見え方を並べて確認できる展開案。","src":"legacy_41_images/03_S1-C.jpg"},{"num":"No.12","origId":"S2-01","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.01：ヘリテージ・スタンダード","desc":"チャコール×ゴールドの繊細な内縁ライン＋アコヤ真珠。現行シルエットを忠実に格上げした、サイトヘッダーや名刺の第一候補。","src":"legacy_41_images/04_S2-01.jpg"},{"num":"No.13","origId":"S2-02","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.02：シャンパンゴールド箔押し調","desc":"マーク全体を品のあるサテンゴールドに統一。ジュエリーケース箔押し・ギフト包装・下げ札で美しく映えるラグジュアリー仕様。","src":"legacy_41_images/05_S2-02.jpg"},{"num":"No.14","origId":"S2-03","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.03：縦組みスタック版","desc":"マークを中央上部に配した安定感ある縦組みレイアウト。名刺・封筒・ショッパー・パッケージ中央配置に最適。","src":"legacy_41_images/06_S2-03.jpg"},{"num":"No.15","origId":"S2-04","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.04：ダーク／フッター展開版","desc":"サイトフッター色（#34332F）や黒系ジュエリーボックスに映える、ゴールド×オフホワイトの反転展開仕様。","src":"legacy_41_images/07_S2-04.jpg"},{"num":"No.16","origId":"S2-05","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.05：日本語社名併記・フォーマル版","desc":"明朝体の「有限会社ジョイ・クラフト」を美しく併記。公式書類・会社案内・請求書・見積書など国内BtoB実務向け。","src":"legacy_41_images/08_S2-05.jpg"},{"num":"No.17","origId":"S2-06","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.06：スリム・ジオメトリック","desc":"現行マークの骨格を細身の幾何学ラインにシェイプアップ。重厚さを抑え、軽やかで洗練されたモダンジュエリー感を演出。","src":"legacy_41_images/09_S2-06.jpg"},{"num":"No.18","origId":"S2-07","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.07：ファイン・ゴールドアウトライン","desc":"繊細な二重ゴールドの線画で現行シルエットを表現。余白の美しさとハイジュエリーらしい繊細さを強調。","src":"legacy_41_images/10_S2-07.jpg"},{"num":"No.19","origId":"S2-08","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.08：フラット・モダンベクター","desc":"グラデーションを排した完全フラット2色設計。スタンプ・刺繍・レーザー刻印・極小アイコンでも潰れない高い実用性。","src":"legacy_41_images/11_S2-08.jpg"},{"num":"No.20","origId":"S2-09","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.09：フローイング・シルクリボン","desc":"現行マークの角を柔らかな筆致・リボン曲線に昇華し、真珠を優しく包み込むエレガントな造形へカスタマイズ。","src":"legacy_41_images/12_S2-09.jpg"},{"num":"No.21","origId":"S2-10","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.10：サーキュラー・エンブレム","desc":"現行マークを二重ゴールドリングに収めた紋章・シーリング風デザイン。品質保証書・商品タグ・SNSアイコンに好適。","src":"legacy_41_images/13_S2-10.jpg"},{"num":"No.22","origId":"S2-11","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.11：ミッドナイトネイビー × ゴールド","desc":"現行ロゴのネイビーDNAを尊重し、深みのある濃紺×ゴールドへ高級化。既存顧客にも違和感なく移行できる王道案。","src":"legacy_41_images/14_S2-11.jpg"},{"num":"No.23","origId":"S2-12","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.12：ローズゴールド × さくらアコヤ","desc":"現行のピンク真珠を上質な桜色干渉色のアコヤ真珠＆アンティークローズゴールドに刷新。華やかさと品の良さを両立。","src":"legacy_41_images/15_S2-12.jpg"},{"num":"No.24","origId":"S2-13","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.13：黒蝶真珠（タヒチアン）× ゴールド","desc":"事業内容の「黒蝶真珠」を象徴するピーコック調ブラックパール×ヘアラインゴールド。圧倒的な存在感とプロフェッショナル感。","src":"legacy_41_images/16_S2-13.jpg"},{"num":"No.25","origId":"S2-14","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.14：ウォームトープ × 白蝶ゴールド","desc":"サイトのトープ色×温かなクリームゴールド真珠。パールジュエリーだけでなくファッション小物事業とも自然に調和。","src":"legacy_41_images/17_S2-14.jpg"},{"num":"No.26","origId":"S2-15","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.15：モノクローム・インク","desc":"墨黒単色で真珠を余白とハイライト線で表現。モノクロ印刷・伝票・刻印・型押しなどの基準版として万能。","src":"legacy_41_images/18_S2-15.jpg"},{"num":"No.27","origId":"S2-16","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.16：クラシック・セリフ（Joy Craft）","desc":"現行ロゴと同じ「Joy Craft」表記（大文字＋小文字）をハイコントラストな高級セリフ体へ昇華。親しみやすさと気品を両立。","src":"legacy_41_images/19_S2-16.jpg"},{"num":"No.28","origId":"S2-17","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.17：モダン・サンセリフ","desc":"すっきりとした細身ジオメトリック・サンセリフ体。海外展開や現代的・ミニマルな印象を重視する場合におすすめ。","src":"legacy_41_images/20_S2-17.jpg"},{"num":"No.29","origId":"S2-18","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.18：エディトリアル縦罫線区切り","desc":"マークと社名を繊細なゴールドの縦ラインで区切る雑誌・カタログ調レイアウト。整理されたプロフェッショナルな印象。","src":"legacy_41_images/21_S2-18.jpg"},{"num":"No.30","origId":"S2-19","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.19：甲府ヘリテージ・クレスト","desc":"現行マーク内に繊細な唐草彫金風装飾を施し、「FROM KOFU, JAPAN」を添えた老舗ジュエラー・工芸品テイスト。","src":"legacy_41_images/22_S2-19.jpg"},{"num":"No.31","origId":"S2-20","series":"s2","seriesLabel":"第2弾：現行ベース20案","title":"No.20：ブランド＆ファビコン展開システム","desc":"横組みメインロゴ＋Webファビコン／SNSアイコン（明・暗）＋配色規定をまとめた、実運用をイメージしやすい設計シート案。","src":"legacy_41_images/23_S2-20.jpg"},{"num":"No.32","origId":"S3-01","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 01：ディープ・オーシャンティール × ゴールド","desc":"真珠を育む深い海×金細工。知性とハイジュエリーの品格を両立し、Webサイト全体を刷新しても映える気品あるティール。","src":"legacy_41_images/24_S3-01.jpg"},{"num":"No.33","origId":"S3-02","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 02：アコヤ・シェルミント × スレート","desc":"透明感・清廉さ・モダンなブライダル＆パールジュエリー感。若々しく洗練された印象へイメージチェンジしたい場合に最適。","src":"legacy_41_images/25_S3-02.jpg"},{"num":"No.34","origId":"S3-03","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 03：ロイヤル・プルシアンブルー × プラチナ","desc":"現行ネイビーを凛とした王道ブルー×プラチナ銀へ格上げ。誠実さと清潔感があり、BtoB 取引先からの信頼感抜群。","src":"legacy_41_images/26_S3-03.jpg"},{"num":"No.35","origId":"S3-04","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 04：甲府ワイン・ボルドー × シャンパン","desc":"山梨・甲府のワイン文化と欧州老舗メゾンの格調を融合。華やかで記憶に残る、百貨店・高級ラインにふさわしい配色。","src":"legacy_41_images/27_S3-04.jpg"},{"num":"No.36","origId":"S3-05","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 05：ヘリテージ・エメラルド × ゴールド","desc":"深緑×アンティークゴールドの重厚な老舗ジュエラー感。揺るぎない格式と安心感を演出するクラシック・ラグジュアリー。","src":"legacy_41_images/28_S3-05.jpg"},{"num":"No.37","origId":"S3-06","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 06：さくらコーラル × ローズゴールド","desc":"アコヤ真珠の桜色干渉色と社名の「よろこび（Joy）」を表現。温かみと華やかさのあるフェミニンなブランドカラー。","src":"legacy_41_images/29_S3-06.jpg"},{"num":"No.38","origId":"S3-07","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 07：パールモーブ × サテンシルバー","desc":"都会的でシックなくすみパープル×銀。パールだけでなくバッグ・ストール等のファッション小物事業とも抜群の相性。","src":"legacy_41_images/30_S3-07.jpg"},{"num":"No.39","origId":"S3-08","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 08：甲府テラコッタ × ブロンズ","desc":"「モノづくり（Craft）」の温もり・職人技・ファッション雑貨の洗練を伝える、他社とかぶりにくい個性派の暖色パレット。","src":"legacy_41_images/31_S3-08.jpg"},{"num":"No.40","origId":"S3-09","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 09：サファイア・コバルト × パールホワイト","desc":"鮮烈なコバルトブルー×モダン・サンセリフ体。爽やかで力強いグローバル企業・次世代卸売ブランドとしての推進力を表現。","src":"legacy_41_images/32_S3-09.jpg"},{"num":"No.41","origId":"S3-10","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 10：ボタニカル・セージ × ペールゴールド","desc":"自然が育む真珠のサステナブルな美しさを象徴。穏やかで現代的なライフスタイルブランド感のある優しいグリーン。","src":"legacy_41_images/33_S3-10.jpg"},{"num":"No.42","origId":"S3-11","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 11：インペリアル・プラム × サテンゴールド","desc":"高貴さと特別な日のフォーマルジュエリーを思わせる濃紫×金。ハイエンド市場・催事・展示会パネルで強く目を引く気品。","src":"legacy_41_images/34_S3-11.jpg"},{"num":"No.43","origId":"S3-12","series":"s3","seriesLabel":"第3弾：新カラー12案","title":"Color 12：オーロラ真珠 × グラファイト","desc":"真珠の「テリ（虹色の干渉色）」そのものをコーポレートカラーに据えた次世代ラグジュアリー。ピリオドまで真珠仕様。","src":"legacy_41_images/35_S3-12.jpg"},{"num":"No.44","origId":"S4-01","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 01：シェル・クレセント（貝殻と重なる弧）","desc":"深い海のティールとゴールドの2つの三日月が重なり、「真珠を育む貝」と「向かい合うC」を優美に表現した王道新シンボル。","src":"legacy_41_images/36_S4-01.jpg"},{"num":"No.45","origId":"S4-02","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 02：パールリング・モノグラム（指輪×JC）","desc":"現行の「J・C」を立体的なパールリングの造形へ昇華。頂点の爪留めで真珠を掲げる、ハイジュエラーらしい気品ある紋章。","src":"legacy_41_images/37_S4-02.jpg"},{"num":"No.46","origId":"S4-03","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 03：水引・和モダン結び（甲府の手仕事とご縁）","desc":"日本の伝統「水引・家紋」から着想。藍×金の繊細な結びの中心に真珠を据え、「よろこび（Joy）・ご縁・職人技（Craft）」を体現。","src":"legacy_41_images/38_S4-03.jpg"},{"num":"No.47","origId":"S4-04","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 04：ファセット宝石×真珠（宝石の街・甲府）","desc":"宝石研磨の産地・甲府を象徴する多面カット（八角形）の中に「C」の開口部と柔らかな真珠を配した、幾何学×自然美のモダン造形。","src":"legacy_41_images/39_S4-04.jpg"},{"num":"No.48","origId":"S4-05","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 05：タイポグラフィック・メゾン（文字が主役）","desc":"欧州老舗メゾン風に独立マークを置かず、JOY の「O」をゴールドの三日月石座に抱かれた真珠に見立てた、洗練されたロゴタイプ特化案。","src":"legacy_41_images/40_S4-05.jpg"},{"num":"No.49","origId":"S4-06","series":"s4","seriesLabel":"第4弾：新造形6案","title":"Fresh 06：ミニマル・パールオービット（光輪と軌道）","desc":"ネックレスの曲線と真珠の輝きを、極細の楕円ライン1本＋オーロラ真珠だけで詩的に表現。Joy Craft表記を活かした次世代ミニマル案。","src":"legacy_41_images/41_S4-06.jpg"}];
 
-const STORAGE_KEY = "joycraft_49_vertical_review_v1";
-let state = {
-  reviewer: "",
-  ratings: {},
-  memos: {},
-  series: "all",
-  rate: "all"
-};
+const STORAGE_KEY = "joycraft_simple_filter_v1";
+let rejectedSet = new Set();
+let showRejected = false;
 
 function loadState() {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    if (raw.reviewer) state.reviewer = raw.reviewer;
-    if (raw.ratings) state.ratings = raw.ratings;
-    if (raw.memos) state.memos = raw.memos;
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(arr)) rejectedSet = new Set(arr);
   } catch (e) {}
-  document.getElementById("reviewerName").value = state.reviewer;
 }
 
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      reviewer: state.reviewer,
-      ratings: state.ratings,
-      memos: state.memos
-    }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(rejectedSet)));
   } catch (e) {}
 }
 
@@ -745,237 +502,131 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2000);
 }
 
-function updateStats() {
-  let done = 0, c3 = 0, c2 = 0, c1 = 0;
-  ALL_LOGOS.forEach(item => {
-    const r = state.ratings[item.num] || 0;
-    if (r > 0) done++;
-    if (r === 3) c3++;
-    if (r === 2) c2++;
-    if (r === 1) c1++;
-  });
-  document.getElementById("statsSummary").innerHTML =
-    `評価済 <span>${done}</span>/${ALL_LOGOS.length} ｜ ◎ <span>${c3}</span> ｜ ○ <span>${c2}</span> ｜ △ <span>${c1}</span>`;
+function updateHeader() {
+  const rejCount = rejectedSet.size;
+  const keepCount = ALL_LOGOS.length - rejCount;
+  document.getElementById("keepCount").textContent = keepCount;
+  document.getElementById("rejCount").textContent = rejCount;
+
+  const btn = document.getElementById("toggleRejectedBtn");
+  if (showRejected) {
+    btn.textContent = `不採用を非表示にする（${rejCount}件）`;
+    btn.className = "ui-btn btn-toggle-on";
+  } else {
+    btn.textContent = `不採用を表示（${rejCount}件）`;
+    btn.className = "ui-btn btn-toggle-off";
+  }
 }
 
 function renderList() {
   const listEl = document.getElementById("logoList");
-  const emptyEl = document.getElementById("emptyState");
+  const emptyEl = document.getElementById("emptyBox");
 
-  const filtered = ALL_LOGOS.filter(item => {
-    if (state.series === "legacy_all") {
-      if (item.series === "evo") return false;
-    } else if (state.series !== "all" && item.series !== state.series) {
-      return false;
-    }
-    const r = state.ratings[item.num] || 0;
-    if (state.rate === "3" && r !== 3) return false;
-    if (state.rate === "2plus" && r < 2) return false;
-    if (state.rate === "0" && r !== 0) return false;
-    if (state.rate === "1" && r !== 1) return false;
-    return true;
-  });
+  const visibleItems = ALL_LOGOS.filter(item => showRejected || !rejectedSet.has(item.num));
 
-  if (filtered.length === 0) {
+  if (visibleItems.length === 0) {
     listEl.innerHTML = "";
     emptyEl.style.display = "block";
     return;
   }
   emptyEl.style.display = "none";
 
-  listEl.innerHTML = filtered.map(item => {
-    const r = state.ratings[item.num] || 0;
-    const memo = (state.memos[item.num] || "").replace(/"/g, "&quot;");
+  listEl.innerHTML = visibleItems.map(item => {
+    const isRej = rejectedSet.has(item.num);
     const isOrigDark = item.origId === "S2-04";
     const frontClass = isOrigDark ? "invert-to-light" : "";
     const backClass = isOrigDark ? "" : "invert-to-dark";
 
     return `
-      <article class="proposal-row ${r ? "rated-" + r : ""}" id="row-${item.num}">
-        <div class="row-header">
-          <div class="row-title-block">
+      <article class="logo-card ${isRej ? "is-rejected" : ""}" id="card-${item.num}">
+        <div class="card-head">
+          <div class="card-title-wrap">
             <span class="num-badge ${item.series === "evo" ? "evo" : ""}">${item.num}</span>
-            <span class="series-tag">${item.seriesLabel}</span>
-            <h3 class="row-name">${item.title}</h3>
-            <span class="row-code">(${item.origId})</span>
+            <span class="status-pill ${isRej ? "rejected" : ""}">${isRej ? "不採用" : item.seriesLabel}</span>
+            <h3 class="card-name">${item.title}</h3>
           </div>
-          <div class="rate-bar">
-            <button class="rate-btn ${r === 3 ? "active-3" : ""}" data-rate="${item.num}:3">◎ 最有力</button>
-            <button class="rate-btn ${r === 2 ? "active-2" : ""}" data-rate="${item.num}:2">○ 候補</button>
-            <button class="rate-btn ${r === 1 ? "active-1" : ""}" data-rate="${item.num}:1">△ 見送り</button>
+          <div>
+            ${isRej
+              ? `<button class="btn-restore" data-toggle="${item.num}">↩ 採用に戻す</button>`
+              : `<button class="btn-reject" data-toggle="${item.num}">✕ 不採用にする</button>`
+            }
           </div>
         </div>
 
         <div class="fb-grid">
-          <div class="fb-box front-side">
-            <div class="fb-caption">
-              <span>表（ライト背景・通常表示）</span>
-              <span>Webヘッダー / 名刺・白地</span>
-            </div>
-            <div class="fb-img-stage" data-zoom="${item.num}">
+          <div class="side-box light">
+            <div class="side-label">表（ライト背景・通常）</div>
+            <div class="fb-img-wrap">
               <img class="${frontClass}" src="${item.src}" alt="${item.num} ${item.title} 表" loading="lazy">
             </div>
           </div>
-
-          <div class="fb-box back-side">
-            <div class="fb-caption">
-              <span>裏（ダーク背景・反転／箔押しイメージ）</span>
-              <span>Webフッター / ジュエリーBOX</span>
-            </div>
-            <div class="fb-img-stage" data-zoom="${item.num}">
+          <div class="side-box dark">
+            <div class="side-label">裏（ダーク背景・反転イメージ）</div>
+            <div class="fb-img-wrap">
               <img class="${backClass}" src="${item.src}" alt="${item.num} ${item.title} 裏" loading="lazy">
             </div>
           </div>
         </div>
 
-        <div class="row-footer">
-          <div>
-            <p class="row-desc">${item.desc}</p>
-            ${item.colors && item.colors.length ? `
-              <div class="color-dots">
-                ${item.colors.map(c => `<span class="c-chip"><span class="c-dot" style="background:${c}"></span>${c}</span>`).join("")}
-              </div>
-            ` : ""}
-          </div>
-          <div class="memo-wrap">
-            <input class="memo-input" type="text" placeholder="担当者コメント・修正要望..." value="${memo}" data-memo="${item.num}">
-            <button class="compare-old-btn" data-zoom="${item.num}">旧ロゴと拡大比較</button>
-          </div>
-        </div>
+        <p class="card-desc">${item.desc}</p>
       </article>
     `;
   }).join("");
 
-  listEl.querySelectorAll("[data-rate]").forEach(btn => {
+  listEl.querySelectorAll("[data-toggle]").forEach(btn => {
     btn.addEventListener("click", () => {
-      const [num, valStr] = btn.dataset.rate.split(":");
-      const val = Number(valStr);
-      state.ratings[num] = state.ratings[num] === val ? 0 : val;
+      const num = btn.dataset.toggle;
+      if (rejectedSet.has(num)) {
+        rejectedSet.delete(num);
+        showToast(`${num} を採用候補に戻しました`);
+      } else {
+        rejectedSet.add(num);
+        showToast(`${num} を不採用にしました`);
+      }
       saveState();
-      updateStats();
+      updateHeader();
       renderList();
     });
   });
-
-  listEl.querySelectorAll("[data-memo]").forEach(inp => {
-    inp.addEventListener("input", () => {
-      state.memos[inp.dataset.memo] = inp.value;
-      saveState();
-    });
-  });
-
-  listEl.querySelectorAll("[data-zoom]").forEach(el => {
-    el.addEventListener("click", () => openCompareModal(el.dataset.zoom));
-  });
 }
 
-function openCompareModal(num) {
-  const item = ALL_LOGOS.find(x => x.num === num);
-  if (!item) return;
-  document.getElementById("modalTitle").textContent = `旧ロゴとの比較：${item.num} ${item.title}`;
-  document.getElementById("modalBody").innerHTML = `
-    <div class="modal-compare">
-      <div class="modal-col">
-        <h4>BEFORE：基となった旧デザイン ロゴ</h4>
-        <img src="旧ロゴ/キャプチャ.JPG" alt="旧ロゴ">
-      </div>
-      <div class="modal-col">
-        <h4>AFTER：${item.num} ${item.title}（${item.origId}）</h4>
-        <img src="${item.src}" alt="${item.title}">
-      </div>
-    </div>
-    <p style="margin:14px 0 0;font-size:13px;color:var(--muted);">${item.desc}</p>
-  `;
-  document.getElementById("modalBackdrop").classList.add("open");
-}
-
-/* ===== Events ===== */
-document.getElementById("reviewerName").addEventListener("input", e => {
-  state.reviewer = e.target.value;
-  saveState();
-});
-
-document.getElementById("seriesFilters").addEventListener("click", e => {
-  const btn = e.target.closest(".chip");
-  if (!btn) return;
-  document.querySelectorAll("#seriesFilters .chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  state.series = btn.dataset.series;
+document.getElementById("toggleRejectedBtn").addEventListener("click", () => {
+  showRejected = !showRejected;
+  updateHeader();
   renderList();
 });
 
-document.getElementById("rateFilters").addEventListener("click", e => {
-  const btn = e.target.closest(".chip");
-  if (!btn) return;
-  document.querySelectorAll("#rateFilters .chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  state.rate = btn.dataset.rate;
-  renderList();
-});
-
-document.getElementById("copyBtn").addEventListener("click", () => {
-  const labelMap = { 3: "◎ 最有力", 2: "○ 候補", 1: "△ 見送り", 0: "未評価" };
+document.getElementById("copyRemainingBtn").addEventListener("click", () => {
+  const remaining = ALL_LOGOS.filter(x => !rejectedSet.has(x.num));
   const lines = [
-    `【JOY CRAFT. ロゴ全49案 担当者比較結果】`,
-    `担当者：${state.reviewer || "（未入力）"}`,
+    `【JOY CRAFT. ロゴ絞り込み結果（残った候補：${remaining.length}件 / 全${ALL_LOGOS.length}件）】`,
     ""
   ];
-  [3, 2, 1].forEach(rank => {
-    const matched = ALL_LOGOS.filter(x => (state.ratings[x.num] || 0) === rank);
-    if (matched.length) {
-      lines.push(`■ ${labelMap[rank]}（${matched.length}件）`);
-      matched.forEach(x => {
-        const m = state.memos[x.num] ? ` ／ コメント: ${state.memos[x.num]}` : "";
-        lines.push(`  - ${x.num} [${x.origId}] ${x.title}${m}`);
-      });
-      lines.push("");
-    }
+  remaining.forEach(x => {
+    lines.push(`${x.num}：${x.title}（${x.origId}）`);
   });
   const text = lines.join("\n");
   navigator.clipboard.writeText(text).then(() => {
-    showToast("評価結果をクリップボードにコピーしました");
+    showToast(`残った候補（${remaining.length}件）をコピーしました`);
   }).catch(() => alert(text));
 });
 
-document.getElementById("csvBtn").addEventListener("click", () => {
-  const labelMap = { 3: "◎ 最有力", 2: "○ 候補", 1: "△ 見送り", 0: "未評価" };
-  const rows = [["番号", "元ID", "カテゴリ", "名称", "評価", "コメント", "担当者"]];
-  ALL_LOGOS.forEach(x => {
-    const r = state.ratings[x.num] || 0;
-    const m = (state.memos[x.num] || "").replace(/"/g, '""');
-    rows.push([x.num, x.origId, x.seriesLabel, x.title, labelMap[r], m, state.reviewer]);
-  });
-  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "joycraft_logo_review_49.csv";
-  a.click();
-  showToast("CSVファイルをダウンロードしました");
-});
-
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("すべての評価とコメントをリセットしますか？")) return;
-  state.ratings = {};
-  state.memos = {};
+  if (rejectedSet.size === 0) return;
+  if (!confirm("不採用にした案をすべて元に戻しますか？")) return;
+  rejectedSet.clear();
+  showRejected = false;
   saveState();
-  updateStats();
+  updateHeader();
   renderList();
-  showToast("評価をリセットしました");
-});
-
-document.getElementById("modalClose").addEventListener("click", () => {
-  document.getElementById("modalBackdrop").classList.remove("open");
-});
-document.getElementById("modalBackdrop").addEventListener("click", e => {
-  if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
+  showToast("すべて採用候補に戻しました");
 });
 
 loadState();
-updateStats();
+updateHeader();
 renderList();
 </script>
 </body>
