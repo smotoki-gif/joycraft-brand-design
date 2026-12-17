@@ -1,9 +1,11 @@
-# JOY CRAFT. — 2026 公式アップデートロゴ ＆ コーポレートカラー規定（Deep Akoya Teal × Warm Silver）
+# JOY CRAFT. BRAND IDENTITY
 
-有限会社ジョイ・クラフト（山梨県甲府市 / https://joycraft-pearl.co.jp/ ）の**2026年アップデートロゴ（完全ベクターSVG・各種用途別PNG/JPG）**および**コーポレートサイト制作向けカラー規定（P03：深海アコヤティール × 燻し銀金）**をまとめた公式ブランドガイドリポジトリです。
+有限会社ジョイ・クラフト（山梨県甲府市 / https://joycraft-pearl.co.jp/ ）の**公式ブランド・アイデンティティ（2026年アップデートロゴ・完全ベクターSVG・各種用途別PNG/JPG・コーポレートカラー規定・公式名刺ジェネレーター）**をまとめたリポジトリです。
 
-- **公開ブランドガイドサイト（プレビュー＆ダウンロード）**
+- **JOY CRAFT. BRAND IDENTITY（公開サイト）**
   https://smotoki-gif.github.io/joycraft-brand-design/
+- **公式名刺デザイン 4案（プレビュー ＆ 350dpi PNGダウンロード）**
+  https://smotoki-gif.github.io/joycraft-brand-design/business_cards.html
 
 ---
 
