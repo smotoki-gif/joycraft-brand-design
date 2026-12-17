@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOY CRAFT. — 公式名刺デザイン プレビュー＆ダウンロード（全4案）</title>
+<link rel="icon" type="image/png" href="2026ジョイクラフト_アップデートロゴ/02_アイコン_Google_SNS/09_favicon_512.png">
+<style>
+  :root {
+    --teal: #16373B;
+    --teal-deep: #0F272A;
+    --gold: #B0A084;
+    --gold-txt: #7A6B52;
+    --paper: #F6F8F7;
+    --bg: #E9EFED;
+    --sub: #526B6E;
+    --dark-ink: #F2F6F5;
+    --line: #CDD7D4;
+    --serif-en: Georgia, "Times New Roman", serif;
+    --serif-jp: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--teal);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Header ===== */
+  .site-header {
+    background: var(--teal);
+    color: var(--dark-ink);
+    border-bottom: 4px solid var(--gold);
+    padding: 18px 24px;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-kicker {
+    font-family: var(--serif-en);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  .site-header h1 {
+    margin: 2px 0 0;
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: clamp(19px, 2.3vw, 25px);
+    letter-spacing: 0.05em;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #2563EB;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 2px solid #93C5FD;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+  }
+  .back-btn:hover { background: #1D4ED8; }
+
+  /* ===== Sticky Input Panel ===== */
+  .editor-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #FFFFFF;
+    border-bottom: 2px solid var(--line);
+    box-shadow: 0 4px 14px rgba(22,55,59,0.08);
+    padding: 10px 20px;
+  }
+  .editor-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .editor-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .editor-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .editor-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .editor-current {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1E3A8A;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .toggle-editor-btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #2563EB;
+    color: #FFFFFF;
+    border: 2px solid #1D4ED8;
+    box-shadow: 0 2px 5px rgba(37,99,235,0.22);
+    white-space: nowrap;
+  }
+  .toggle-editor-btn.is-open {
+    background: #F3F4F6;
+    color: #1F2937;
+    border-color: #6B7280;
+    box-shadow: none;
+  }
+  .editor-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #E5E7EB;
+  }
+  .editor-wrap.collapsed .editor-body {
+    display: none;
+  }
+  .editor-note {
+    font-size: 11.5px;
+    color: var(--sub);
+  }
+  .fields-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 900px) {
+    .fields-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .fields-grid { grid-template-columns: 1fr; }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sub);
+  }
+  .field input {
+    width: 100%;
+    border: 2px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #111827;
+    font-family: var(--sans);
+    background: #FFFFFF;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+  }
+
+  /* ===== Main Proposals ===== */
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .prop-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px 26px;
+    box-shadow: 0 4px 16px rgba(22,55,59,0.06);
+  }
+  .prop-head {
+    border-bottom: 2px solid #E5ECEA;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .prop-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--dark-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-right: 10px;
+  }
+  .prop-title {
+    display: inline;
+    font-family: var(--serif-jp);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .prop-desc {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--sub);
+  }
+
+  /* Card Preview Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+    background: radial-gradient(circle at 50% 40%, #F4F7F6 0%, #DFECE8 100%);
+    border: 1px solid #D3DFDC;
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) {
+    .stage { grid-template-columns: 1fr; padding: 18px 12px; }
+  }
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .side-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sub);
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+  .svg-frame {
+    width: 100%;
+    max-width: 455px;
+    box-shadow: 0 14px 30px rgba(15, 39, 42, 0.18), 0 2px 6px rgba(15, 39, 42, 0.08);
+    line-height: 0;
+  }
+  .svg-frame.vertical {
+    max-width: 275px;
+  }
+  .svg-frame svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Clear Action Buttons */
+  .dl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .dl-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ui-btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .ui-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-blue { background: #2563EB; color: #FFFFFF; border-color: #1D4ED8; }
+  .btn-teal { background: #0F766E; color: #FFFFFF; border-color: #0D9488; }
+  .btn-dark { background: #1F2937; color: #FFFFFF; border-color: #111827; }
+  .spec-note { font-size: 12px; color: var(--sub); }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #111827;
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    .site-header, .editor-wrap, .dl-bar, .prop-head, .side-label, .toast { display: none !important; }
+    body { background: #FFFFFF; }
+    main { padding: 0; gap: 16px; }
+    .prop-card { border: none; box-shadow: none; padding: 0; page-break-after: always; }
+    .stage { background: #FFFFFF; border: none; padding: 8px 0; }
+    .svg-frame { box-shadow: none; border: 0.5px solid #CCC; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="brand-kicker">JOY CRAFT. — OFFICIAL BUSINESS CARD GENERATOR</div>
+      <h1>公式名刺デザイン 4案（プレビュー ＆ 350dpi PNGダウンロード）</h1>
+    </div>
+    <a href="index.html" class="back-btn">← ロゴ解説＆ガイドへ戻る</a>
+  </div>
+</header>
+
+<div class="editor-wrap" id="editorWrap">
+  <div class="editor-inner">
+    <div class="editor-top">
+      <div class="editor-summary">
+        <span class="editor-title">名刺の記載内容</span>
+        <span class="editor-current" id="editorCurrent">代表取締役 堤 貴之</span>
+      </div>
+      <button type="button" class="toggle-editor-btn" id="toggleEditorBtn">▲ 入力欄を閉じる</button>
+    </div>
+    <div class="editor-body" id="editorBody">
+      <div class="fields-grid">
+        <div class="field">
+          <label for="inRole">役職（空欄で非表示）</label>
+          <input id="inRole" type="text" value="代表取締役">
+        </div>
+        <div class="field">
+          <label for="inName">氏名</label>
+          <input id="inName" type="text" value="堤 貴之">
+        </div>
+        <div class="field">
+          <label for="inRomaji">ローマ字（空欄で非表示）</label>
+          <input id="inRomaji" type="text" value="TAKAYUKI TSUTSUMI">
+        </div>
+        <div class="field">
+          <label for="inEmail">メールアドレス</label>
+          <input id="inEmail" type="email" value="info@joycraft-pearl.co.jp">
+        </div>
+        <div class="field">
+          <label for="inMobile">携帯番号（任意・空欄で非表示）</label>
+          <input id="inMobile" type="text" value="" placeholder="例：090-1234-5678">
+        </div>
+      </div>
+      <span class="editor-note">※入力内容はブラウザ内のみで処理され、外部へ送信されません。編集が終わったら右上の「▲ 入力欄を閉じる」を押すと広く確認できます。</span>
+    </div>
+  </div>
+</div>
+
+<main id="proposalsRoot"></main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PLANS = [
+  {
+    id: "A",
+    badge: "案 A / 横型",
+    title: "ヴァンドーム王道メゾン（表：白×中央揃え ／ 裏：深海ティール×横ロゴのみ）",
+    desc: "余白を贅沢に取った白基調のセンターレイアウト。裏面を深海アコヤティール全面＋横組みロゴのみにした王道ハイジュエリー仕様。",
+    vertical: false
+  },
+  {
+    id: "B",
+    badge: "案 B / 横型",
+    title: "極細ゴールド額縁メゾン（表：白×細枠センター ／ 裏：深海ティール×細枠・縦ロゴのみ）",
+    desc: "ジュエリーの華奢な地金を思わせる1pxの燻し銀金フレームを表裏に施したブティック仕様。裏面は額縁中央に縦組みロゴのみ。",
+    vertical: false
+  },
+  {
+    id: "C",
+    badge: "案 C / 横型",
+    title: "白×白 究極ミニマル・ギャラリー（表：白×中央揃え ／ 裏：海霧白×横ロゴのみ）",
+    desc: "表裏とも清らかな白で統一し、装飾を排した最先端ミニマル。厚手コットン紙やマット金箔押しが最も映える設計です。",
+    vertical: false
+  },
+  {
+    id: "D",
+    badge: "案 D / 縦型",
+    title: "和モダン縦型アトリエ（表：白縦型センター ／ 裏：深海ティール縦ロゴのみ）",
+    desc: "名刺入れの中でもひときわ目を引く縦型（55×91mm）。余白の縦リズムと中央揃えが甲府のパールアトリエらしい品格を放ちます。",
+    vertical: true
+  }
+];
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// Reusable inline P03 vector symbol (centered around original 124..271, 143..330)
+function symbolMarkup(isDark, uid) {
+  const gStops = isDark
+    ? `<stop offset="0%" stop-color="#E7DEC9"/><stop offset="28%" stop-color="#C2B295"/><stop offset="56%" stop-color="#F0E8D7"/><stop offset="82%" stop-color="#C2B295"/><stop offset="100%" stop-color="#9A8A6E"/>`
+    : `<stop offset="0%" stop-color="#DDD1BA"/><stop offset="28%" stop-color="#B0A084"/><stop offset="56%" stop-color="#E6DCC8"/><stop offset="82%" stop-color="#B0A084"/><stop offset="100%" stop-color="#7A6B52"/>`;
+  const innerC = isDark ? "#E6ECEB" : "#16373B";
+  const pillarJ = isDark ? "#F2F6F5" : "#16373B";
+  const shadowColor = isDark ? "#061416" : "#0C2023";
+  const shadowOp = isDark ? "0.48" : "0.30";
+
+  return {
+    defs: `
+      <linearGradient id="g_${uid}" x1="15%" y1="10%" x2="88%" y2="85%">${gStops}</linearGradient>
+      <radialGradient id="p_${uid}" cx="35%" cy="30%" r="68%" fx="32%" fy="28%">
+        <stop offset="0%" stop-color="#FFFFFF"/><stop offset="22%" stop-color="#FDFBF9"/>
+        <stop offset="55%" stop-color="#EFEAE5"/><stop offset="82%" stop-color="#CFC7C0"/><stop offset="100%" stop-color="#C8C0B8"/>
+      </radialGradient>
+      <filter id="f_${uid}" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="1.5" dy="3.5" stdDeviation="3.5" flood-color="${shadowColor}" flood-opacity="${shadowOp}"/>
+      </filter>
+    `,
+    paths: `
+      <path d="M 193,204 A 62,62 0 1,0 249,268 L 216,268 A 31,31 0 1,1 186,235 Z" fill="url(#g_${uid})"/>
+      <path d="M 183,234 C 150,235 130,264 139,296 C 148,325 184,337 215,321 C 231,313 243,294 248,270 C 238,288 221,300 201,301 C 175,302 156,282 158,257 C 160,245 170,236 183,234 Z" fill="${innerC}"/>
+      <polygon points="219,237 253,237 271,143 234,178" fill="${pillarJ}"/>
+      <circle cx="187" cy="264" r="30.5" fill="url(#p_${uid})" filter="url(#f_${uid})"/>
+      <ellipse cx="176" cy="252" rx="8.5" ry="5.5" transform="rotate(-32 176 252)" fill="#FFFFFF" opacity="0.90"/>
+    `
+  };
+}
+
+function buildHorizontalLogoGroup(isDark, uid, tx, ty, scale) {
+  const sym = symbolMarkup(isDark, uid);
+  const txtMain = isDark ? "#F2F6F5" : "#16373B";
+  const txtSub = isDark ? "#C2D0CE" : "#526B6E";
+  return {
+    defs: sym.defs,
+    body: `
+      <g transform="translate(${tx}, ${ty}) scale(${scale})">
+        ${sym.paths}
+        <text x="298" y="258" font-family="Georgia,'Times New Roman',serif" font-size="76" letter-spacing="3.5" fill="${txtMain}">JOY CRAFT</text>
+        <circle cx="742" cy="252" r="6.2" fill="#B0A084"/>
+        <text x="346" y="297" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21.5" letter-spacing="4.2" fill="${txtSub}">PEARL &amp; JEWELRY / KOFU</text>
+      </g>
+    `
+  };
+}
+
+function buildCardSvg(planId, side, info) {
+  const uid = `${planId}_${side}`;
+  const role = esc(info.role);
+  const name = esc(info.name);
+  const romaji = esc(info.romaji);
+  const email = esc(info.email);
+  const mobile = esc(info.mobile);
+
+  const serifJp = `'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',serif`;
+  const serifEn = `Georgia,'Times New Roman',serif`;
+  const sans = `'Segoe UI','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif`;
+
+  const contactLine2 = [
+    "TEL 055-236-1730",
+    mobile ? `MOBILE ${mobile}` : "",
+    email ? `MAIL ${email}` : ""
+  ].filter(Boolean).join("  ｜  ");
+
+  const contactLine2Slash = [
+    "TEL 055-236-1730",
+    mobile ? `MOBILE ${mobile}` : "",
+    email ? email : ""
+  ].filter(Boolean).join("  /  ");
+
+  // ===== PLAN A =====
+  if (planId === "A") {
+    if (side === "front") {
+      const sym = symbolMarkup(false, uid);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 275" width="455" height="275">
+        <defs>${sym.defs}</defs>
+        <rect width="455" height="275" fill="#F8FAF9"/>
+        <g transform="translate(193, -3) scale(0.175)">${sym.paths}</g>
+        <text x="227.5" y="66" text-anchor="middle" font-family="${serifJp}" font-size="9.5" letter-spacing="1.8" fill="#526B6E">有限会社ジョイ・クラフト</text>
+        ${role ? `<text x="227.5" y="109" text-anchor="middle" font-family="${sans}" font-size="8.8" letter-spacing="2" fill="#7A6B52">${role}</text>` : ""}
+        <text x="227.5" y="136" text-anchor="middle" font-family="${serifJp}" font-size="21" font-weight="500" letter-spacing="5.5" fill="#16373B">${name}</text>
+        ${romaji ? `<text x="227.5" y="152" text-anchor="middle" font-family="${serifEn}" font-size="8.2" letter-spacing="2.2" fill="#7A6B52">${romaji}</text>` : ""}
+        <line x1="213" y1="184" x2="242" y2="184" stroke="#B0A084" stroke-width="1"/>
+        <text x="227.5" y="205" text-anchor="middle" font-family="${sans}" font-size="8.5" letter-spacing="0.6" fill="#526B6E">〒400-0807 山梨県甲府市東光寺3丁目8-13</text>
+        <text x="227.5" y="221" text-anchor="middle" font-family="${sans}" font-size="8.4" letter-spacing="0.5" fill="#16373B">${contactLine2}</text>
+        <text x="227.5" y="237" text-anchor="middle" font-family="${serifEn}" font-size="8.5" letter-spacing="0.8" fill="#526B6E">https://joycraft-pearl.co.jp/</text>
+      </svg>`;
+    } else {
+      const lg = buildHorizontalLogoGroup(true, uid, 50, 38, 0.415);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 275" width="455" height="275">
+        <defs>
+          <radialGradient id="bg_${uid}" cx="50%" cy="42%" r="72%">
+            <stop offset="0%" stop-color="#1C4449"/><stop offset="60%" stop-color="#16373B"/><stop offset="100%" stop-color="#0F272A"/>
+          </radialGradient>
+          ${lg.defs}
+        </defs>
+        <rect width="455" height="275" fill="url(#bg_${uid})"/>
+        ${lg.body}
+      </svg>`;
+    }
+  }
+
+  // ===== PLAN B =====
+  if (planId === "B") {
+    if (side === "front") {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 275" width="455" height="275">
+        <rect width="455" height="275" fill="#F8FAF9"/>
+        <rect x="13" y="13" width="429" height="249" fill="none" stroke="#B0A084" stroke-width="1" opacity="0.8"/>
+        <text x="227.5" y="47" text-anchor="middle" font-family="${serifJp}" font-size="9.5" letter-spacing="2" fill="#526B6E">JOY CRAFT INC.  /  有限会社ジョイ・クラフト</text>
+        ${role ? `<text x="227.5" y="106" text-anchor="middle" font-family="${sans}" font-size="8.8" letter-spacing="2" fill="#7A6B52">${role}</text>` : ""}
+        <text x="227.5" y="133" text-anchor="middle" font-family="${serifJp}" font-size="21" font-weight="500" letter-spacing="5.5" fill="#16373B">${name}</text>
+        ${romaji ? `<text x="227.5" y="149" text-anchor="middle" font-family="${serifEn}" font-size="8.2" letter-spacing="2.2" fill="#7A6B52">${romaji}</text>` : ""}
+        <text x="227.5" y="202" text-anchor="middle" font-family="${sans}" font-size="8.5" letter-spacing="0.6" fill="#526B6E">〒400-0807 山梨県甲府市東光寺3丁目8-13</text>
+        <text x="227.5" y="218" text-anchor="middle" font-family="${sans}" font-size="8.4" letter-spacing="0.5" fill="#16373B">${contactLine2Slash}</text>
+        <text x="227.5" y="234" text-anchor="middle" font-family="${serifEn}" font-size="8.5" letter-spacing="0.8" fill="#526B6E">https://joycraft-pearl.co.jp/</text>
+      </svg>`;
+    } else {
+      const sym = symbolMarkup(true, uid);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 275" width="455" height="275">
+        <defs>
+          <radialGradient id="bg_${uid}" cx="50%" cy="42%" r="72%">
+            <stop offset="0%" stop-color="#1C4449"/><stop offset="60%" stop-color="#16373B"/><stop offset="100%" stop-color="#0F272A"/>
+          </radialGradient>
+          ${sym.defs}
+        </defs>
+        <rect width="455" height="275" fill="url(#bg_${uid})"/>
+        <rect x="13" y="13" width="429" height="249" fill="none" stroke="#B0A084" stroke-width="1" opacity="0.75"/>
+        <rect x="17" y="17" width="421" height="241" fill="none" stroke="#B0A084" stroke-width="0.5" opacity="0.35"/>
+        <g transform="translate(141, 7) scale(0.44)">${sym.paths}</g>
+        <text x="227.5" y="191" text-anchor="middle" font-family="${serifEn}" font-size="20" letter-spacing="2.8" fill="#F2F6F5">JOY CRAFT<tspan fill="#B0A084">.</tspan></text>
+        <text x="227.5" y="207" text-anchor="middle" font-family="${sans}" font-size="7.2" letter-spacing="2" fill="#C2D0CE">PEARL &amp; JEWELRY / KOFU</text>
+      </svg>`;
+    }
+  }
+
+  // ===== PLAN C =====
+  if (planId === "C") {
+    if (side === "front") {
+      const lg = buildHorizontalLogoGroup(false, uid, 130, -8, 0.225);
+      const line2 = [
+        "TEL 055-236-1730",
+        mobile ? `MOBILE ${mobile}` : "",
+        email ? email : "",
+        "joycraft-pearl.co.jp"
+      ].filter(Boolean).join("  ｜  ");
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 275" width="455" height="275">
+        <defs>${lg.defs}</defs>
+        <rect width="455" height="275" fill="#F8FAF9"/>
+        ${lg.body}
+        ${role ? `<text x="227.5" y="116" text-anchor="middle" font-family="${sans}" font-size="8.8" letter-spacing="2" fill="#7A6B52">${role}</text>` : ""}
+        <text x="227.5" y="142" text-anchor="middle" font-family="${serifJp}" font-size="20" font-weight="500" letter-spacing="5.5" fill="#16373B">${name}</text>
+        ${romaji ? `<text x="227.5" y="158" text-anchor="middle" font-family="${serifEn}" font-size="8.2" letter-spacing="2.2" fill="#7A6B52">${romaji}</text>` : ""}
+        <text x="227.5" y="216" text-anchor="middle" font-family="${sans}" font-size="8.3" letter-spacing="0.5" fill="#526B6E">有限会社ジョイ・クラフト  ｜  〒400-0807 山梨県甲府市東光寺3丁目8-13</text>
+        <text x="227.5" y="233" text-anchor="middle" font-family="${sans}" font-size="8.2" letter-spacing="0.4" fill="#16373B">${line2}</text>
+      </svg>`;
+    } else {
+      const lg = buildHorizontalLogoGroup(false, uid, 53, 39, 0.41);
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 275" width="455" height="275">
+        <defs>${lg.defs}</defs>
+        <rect width="455" height="275" fill="#F6F8F7"/>
+        ${lg.body}
+      </svg>`;
+    }
+  }
+
+  // ===== PLAN D (Vertical 275 x 455) =====
+  if (side === "front") {
+    const sym = symbolMarkup(false, uid);
+    let y = 338;
+    const lines = [
+      `<text x="137.5" y="${y}" text-anchor="middle" font-family="${sans}" font-size="8.5" fill="#526B6E">〒400-0807</text>`,
+      `<text x="137.5" y="${y+16}" text-anchor="middle" font-family="${sans}" font-size="8.5" fill="#526B6E">山梨県甲府市東光寺3丁目8-13</text>`,
+      `<text x="137.5" y="${y+32}" text-anchor="middle" font-family="${sans}" font-size="8.5" fill="#16373B">TEL 055-236-1730</text>`
+    ];
+    let ny = y + 48;
+    if (mobile) {
+      lines.push(`<text x="137.5" y="${ny}" text-anchor="middle" font-family="${sans}" font-size="8.5" fill="#16373B">MOBILE ${mobile}</text>`);
+      ny += 16;
+    }
+    if (email) {
+      lines.push(`<text x="137.5" y="${ny}" text-anchor="middle" font-family="${sans}" font-size="8.5" fill="#526B6E">${email}</text>`);
+      ny += 16;
+    }
+    lines.push(`<text x="137.5" y="${ny}" text-anchor="middle" font-family="${serifEn}" font-size="8.5" fill="#526B6E">https://joycraft-pearl.co.jp/</text>`);
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 455" width="275" height="455">
+      <defs>${sym.defs}</defs>
+      <rect width="275" height="455" fill="#F8FAF9"/>
+      <g transform="translate(82, -2) scale(0.28)">${sym.paths}</g>
+      <text x="137.5" y="108" text-anchor="middle" font-family="${serifJp}" font-size="9.5" letter-spacing="1.8" fill="#526B6E">有限会社ジョイ・クラフト</text>
+      ${role ? `<text x="137.5" y="192" text-anchor="middle" font-family="${sans}" font-size="8.8" letter-spacing="2" fill="#7A6B52">${role}</text>` : ""}
+      <text x="137.5" y="220" text-anchor="middle" font-family="${serifJp}" font-size="22" font-weight="500" letter-spacing="5.5" fill="#16373B">${name}</text>
+      ${romaji ? `<text x="137.5" y="237" text-anchor="middle" font-family="${serifEn}" font-size="8.2" letter-spacing="2" fill="#7A6B52">${romaji}</text>` : ""}
+      <line x1="123" y1="312" x2="152" y2="312" stroke="#B0A084" stroke-width="1"/>
+      ${lines.join("")}
+    </svg>`;
+  } else {
+    const sym = symbolMarkup(true, uid);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 455" width="275" height="455">
+      <defs>
+        <radialGradient id="bg_${uid}" cx="50%" cy="40%" r="72%">
+          <stop offset="0%" stop-color="#1C4449"/><stop offset="60%" stop-color="#16373B"/><stop offset="100%" stop-color="#0F272A"/>
+        </radialGradient>
+        ${sym.defs}
+      </defs>
+      <rect width="275" height="455" fill="url(#bg_${uid})"/>
+      <g transform="translate(36, 76) scale(0.52)">${sym.paths}</g>
+      <text x="137.5" y="294" text-anchor="middle" font-family="${serifEn}" font-size="21" letter-spacing="2.8" fill="#F2F6F5">JOY CRAFT<tspan fill="#B0A084">.</tspan></text>
+      <text x="137.5" y="311" text-anchor="middle" font-family="${sans}" font-size="7.5" letter-spacing="2.1" fill="#C2D0CE">PEARL &amp; JEWELRY / KOFU</text>
+    </svg>`;
+  }
+}
+
+function getInfo() {
+  return {
+    role: document.getElementById("inRole").value.trim(),
+    name: document.getElementById("inName").value.trim() || "氏名未入力",
+    romaji: document.getElementById("inRomaji").value.trim(),
+    email: document.getElementById("inEmail").value.trim(),
+    mobile: document.getElementById("inMobile").value.trim()
+  };
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+// Export high-resolution 350dpi-equivalent PNG directly from SVG (100% browser-local)
+function downloadCardPng(planId, side) {
+  const plan = PLANS.find(p => p.id === planId);
+  const info = getInfo();
+  const svgStr = buildCardSvg(planId, side, info);
+  const outW = plan.vertical ? 758 : 1254;
+  const outH = plan.vertical ? 1254 : 758;
+
+  const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, outW, outH);
+    URL.revokeObjectURL(url);
+
+    const a = document.createElement("a");
+    const safeName = (info.name || "joycraft").replace(/\s+/g, "_");
+    a.download = `JOYCRAFT_名刺_案${planId}_${side === "front" ? "表面_" + safeName : "裏面"}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+    showToast(`案${planId}（${side === "front" ? "表面" : "裏面"}・${outW}×${outH}px）をダウンロードしました`);
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    showToast("画像の書き出しに失敗しました");
+  };
+  img.src = url;
+}
+
+function renderAll() {
+  const info = getInfo();
+  const root = document.getElementById("proposalsRoot");
+  root.innerHTML = PLANS.map(p => {
+    const fSvg = buildCardSvg(p.id, "front", info);
+    const bSvg = buildCardSvg(p.id, "back", info);
+    const vCls = p.vertical ? "vertical" : "";
+    const pxSpec = p.vertical ? "758 × 1254 px（350dpi相当）" : "1254 × 758 px（350dpi相当）";
+    return `
+      <section class="prop-card">
+        <div class="prop-head">
+          <span class="prop-badge">${p.badge}</span>
+          <h2 class="prop-title">${p.title}</h2>
+          <p class="prop-desc">${p.desc}</p>
+        </div>
+        <div class="stage">
+          <div class="side-col">
+            <span class="side-label">表面（Front）</span>
+            <div class="svg-frame ${vCls}">${fSvg}</div>
+          </div>
+          <div class="side-col">
+            <span class="side-label">裏面（Back・ロゴのみ）</span>
+            <div class="svg-frame ${vCls}">${bSvg}</div>
+          </div>
+        </div>
+        <div class="dl-bar">
+          <div class="dl-group">
+            <button class="ui-btn btn-blue" onclick="downloadCardPng('${p.id}','front')">表面 PNG をダウンロード</button>
+            <button class="ui-btn btn-teal" onclick="downloadCardPng('${p.id}','back')">裏面 PNG をダウンロード</button>
+            <button class="ui-btn btn-dark" onclick="window.print()">印刷 / PDF保存</button>
+          </div>
+          <span class="spec-note">書き出しサイズ：${pxSpec}</span>
+        </div>
+      </section>
+    `;
+  }).join("");
+}
+
+function setEditorOpen(open) {
+  const wrap = document.getElementById("editorWrap");
+  const btn = document.getElementById("toggleEditorBtn");
+  if (open) {
+    wrap.classList.remove("collapsed");
+    btn.classList.add("is-open");
+    btn.textContent = "▲ 入力欄を閉じる";
+  } else {
+    wrap.classList.add("collapsed");
+    btn.classList.remove("is-open");
+    btn.textContent = "▼ 名前・メールを編集する";
+  }
+}
+
+document.getElementById("toggleEditorBtn").addEventListener("click", () => {
+  const isCollapsed = document.getElementById("editorWrap").classList.contains("collapsed");
+  setEditorOpen(isCollapsed);
+});
+
+// Default closed on all devices so card designs are immediately visible
+setEditorOpen(false);
+
+["inRole", "inName", "inRomaji", "inEmail", "inMobile"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    const info = getInfo();
+    document.getElementById("editorCurrent").textContent = [info.role, info.name].filter(Boolean).join(" ");
+    renderAll();
+  });
+});
+renderAll();
+</script>
+</body>
+</html>
